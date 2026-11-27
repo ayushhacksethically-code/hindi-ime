@@ -925,6 +925,7 @@ LYSM	lysm
 repo	repo
 डल्का	dalca
 तोडी	todi
+भगवान	bhagavan
 चले	chle
 पहुँचाया	pahuchaaya
 मदन	madan
@@ -1923,6 +1924,7 @@ synopsis	synopsis
 ख़ुदकुशी	khudkhushi
 नाइसस	naaisas
 दाल	daal
+डाल	daal
 काम	kaam
 चौदह	chaudah
 भविष्य	bhavishya
@@ -2357,6 +2359,8 @@ stickers	stickers
 रमणीय	ramniy
 जगदीश	jagdish
 दाल	dal
+दल	dal
+डाल	dal
 राहुल	rahul
 बरसन	barsana
 female	female
@@ -2479,6 +2483,7 @@ SUS	sus
 ससुर	sasur
 नहीं	nh
 कांपते	kaanpate
+भगवान	bhagwaan
 रुड़की	rudaki
 colour	colour
 कलर	colour
@@ -2668,6 +2673,8 @@ indore	indore
 करते	krte
 ज़रूर	jarur
 लेि	leai
+डाला	daala
+दाला	daala
 जातिविहीन	jativihin
 मे	mze
 अष्टगंध	ashtagandh
@@ -2765,6 +2772,7 @@ wait	wait
 जाओगे	jaoge
 मौत	maut
 टैक्सोनोमिक	taxonomic
+कर डाला	kardaala
 सिद्ध-विद्याधरोरगा:	siddhavidyadharoragah
 सिखाओ	sikhao
 सत्तरवाँ	sattarwa
@@ -3734,6 +3742,8 @@ TMI	tmi
 सिणधरी	sinadharee
 कान	kaan
 कीड़े	kide
+डाला	daalaa
+दाला	daalaa
 खोलवाया	kholawaayaa
 हुरैरा	huraira
 गहरी	gehri
@@ -4225,7 +4235,9 @@ TW	tw
 फिलेटली	filataly
 पादपों	padpon
 रहती	rehti
-जाु	jaau
+जाऊं	jaau
+जाऊ	jaau
+जाओ	jaau
 खेलो	khelo
 तुसाद	tussaud
 परियोजनाएं	pariyojnaen
@@ -4262,6 +4274,7 @@ FUBAR	fubar
 मौ़के	mhauke
 औषधों	oushadhon
 भंडारों	bhandaaron
+डाला	dala
 उवाच	uvach
 मापविज्ञान	maapavigyaan
 पालतू	paaltoo
@@ -4527,6 +4540,7 @@ situation	situation
 चलती	chalatii
 छत	chhat
 नवासीवीं	nawasivi
+मीटिन्ग	meeting
 मीटिंग	meeting
 meeting	meeting
 हेन्ले	henley
@@ -5071,6 +5085,7 @@ AKA	aka
 red	red
 पगडंडियां	pagadandiyaan
 निमार्ता	nimaartaa
+भगवान	bhagavaan
 सेन्दरा	sendharaa
 फ्लूट	floot
 ईईएस्स	eess
@@ -8167,6 +8182,7 @@ video	video
 दाँत	daant
 शर्मिंदा	sharminda
 पुरातनकाल	puratnakal
+जाऊं	jaun
 बच्चा	bchaa
 नुम	num
 माइक	mic
@@ -8492,6 +8508,8 @@ after	after
 इंतक़ाम	intekaam
 पूरा	pura
 डंबलिंग	dumbling
+सो जाऊं	sojaau
+सो जाऊ	sojaau
 मेहमान	mehman
 अरे	aree
 तेरहवाँ	terahva
@@ -8943,6 +8961,7 @@ GOAT	goat
 सर्विसेज़	sarvisez
 दिक्कतें	dikkate
 मुखबिरी	mukhabiri
+कर डाला	kardala
 सरहदी	sarahadi
 शाधार्थियों	shaadhaarthiyon
 सैंतीसवाँ	sainntisva
@@ -61506,8 +61525,6 @@ com	com
 डाल	dala
 डला	dala
 डल	dal
-दल	dal
-डाल	dal
 डला	dal
 स्वच्छंद	svachchamda
 स्वच्छंद	svachchamd
@@ -67452,7 +67469,6 @@ com	com
 सेहतमंद	sehatamamda
 सेहतमंद	sehatamamd
 भगवान	bhagavana
-भगवान	bhagavan
 श्रोत्रपदवी	shrotrapadavi
 श्रोत्रपदवी	srotrapadavi
 लेरुआ	lerua
@@ -96062,6 +96078,8 @@ verb	verb
 तोडियाँ	todiyaan	50
 तोडियों	todiyon	50
 तोडियों	todiyo	50
+भगवानों	bhagavanon	50
+भगवानों	bhagavano	50
 पहुँचाये	pahuchaaye	50
 पहुँचायों	pahuchaayon	50
 पहुँचायों	pahuchaayo	50
@@ -97496,6 +97514,8 @@ verb	verb
 नाइससों	naaisaso	50
 दालों	daalon	50
 दालों	daalo	50
+डालों	daalon	50
+डालों	daalo	50
 कामों	kaamon	50
 कामों	kaamo	50
 चौदहों	chaudahon	50
@@ -98156,6 +98176,10 @@ verb	verb
 जगदीशों	jagdisho	50
 दालों	dalon	50
 दालों	dalo	50
+दलों	dalon	50
+दलों	dalo	50
+डालों	dalon	50
+डालों	dalo	50
 राहुलों	rahulon	50
 राहुलों	rahulo	50
 बरसनों	barsanon	50
@@ -98331,6 +98355,8 @@ verb	verb
 नैस्कॉमों	naiscomo	50
 ससुरों	sasuron	50
 ससुरों	sasuro	50
+भगवानों	bhagwaanon	50
+भगवानों	bhagwaano	50
 रुड़कियाँ	rudakiyan	50
 रुड़कियाँ	rudakiyaan	50
 रुड़कियों	rudakiyon	50
@@ -98627,6 +98653,8 @@ verb	verb
 ऐक्ट्रेसेसों	aiktreseso	50
 ज़रूरों	jaruron	50
 ज़रूरों	jaruro	50
+डाले	daale	50
+दाले	daale	50
 जातिविहीनों	jativihinon	50
 जातिविहीनों	jativihino	50
 अष्टगंधों	ashtagandhon	50
@@ -98752,6 +98780,9 @@ verb	verb
 मौतों	mauto	50
 टैक्सोनोमिकों	taxonomicon	50
 टैक्सोनोमिकों	taxonomico	50
+कर डाले	kardaale	50
+कर डालों	kardaalon	50
+कर डालों	kardaalo	50
 सौभ्यों	sobhyon	50
 सौभ्यों	sobhyo	50
 बसें	bsen	50
@@ -100168,6 +100199,12 @@ verb	verb
 सिणधरियों	sinadhariyo	50
 कानों	kaanon	50
 कानों	kaano	50
+डाले	daalae	50
+डालों	daalaon	50
+डालों	daalao	50
+दाले	daalae	50
+दालों	daalaon	50
+दालों	daalao	50
 खोलवाये	kholawaayae	50
 खोलवायों	kholawaayaon	50
 खोलवायों	kholawaayao	50
@@ -100870,6 +100907,7 @@ verb	verb
 रंगहीनों	ranghino	50
 ह्यूमों	hyumon	50
 ह्यूमों	hyumo	50
+डाले	dale	50
 मापविज्ञानों	maapavigyaanon	50
 मापविज्ञानों	maapavigyaano	50
 कलतनकलतों	kalatanakalaton	50
@@ -101270,6 +101308,8 @@ verb	verb
 चलतियों	chalatiiyo	50
 छतों	chhaton	50
 छतों	chhato	50
+मीटिन्गों	meetingon	50
+मीटिन्गों	meetingo	50
 मीटिंगों	meetingon	50
 मीटिंगों	meetingo	50
 सुनों	sunon	50
@@ -102030,6 +102070,8 @@ verb	verb
 निमार्ताएँ	nimaartaaein	50
 निमार्ताओं	nimaartaaon	50
 निमार्ताओं	nimaartaao	50
+भगवानों	bhagavaanon	50
+भगवानों	bhagavaano	50
 सेन्दरे	sendharae	50
 सेन्दरों	sendharaon	50
 सेन्दरों	sendharao	50
@@ -107441,6 +107483,9 @@ verb	verb
 मुखबिरियाँ	mukhabiriyaan	50
 मुखबिरियों	mukhabiriyon	50
 मुखबिरियों	mukhabiriyo	50
+कर डाले	kardale	50
+कर डालों	kardalon	50
+कर डालों	kardalo	50
 सरहदियाँ	sarahadiyan	50
 सरहदियाँ	sarahadiyaan	50
 सरहदियों	sarahadiyon	50
@@ -172076,10 +172121,6 @@ verb	verb
 कृपाहीनताओं	krpahinatao	50
 डलों	dalon	50
 डलों	dalo	50
-दलों	dalon	50
-दलों	dalo	50
-डालों	dalon	50
-डालों	dalo	50
 डले	dale	50
 स्वच्छंदों	svachchamdon	50
 स्वच्छंदों	svachchamdo	50
@@ -179297,8 +179338,6 @@ verb	verb
 प्राकृतिकों	prakrritiko	50
 सेहतमंदों	sehatamamdon	50
 सेहतमंदों	sehatamamdo	50
-भगवानों	bhagavanon	50
-भगवानों	bhagavano	50
 श्रोत्रपदवियाँ	shrotrapadaviyan	50
 श्रोत्रपदवियाँ	shrotrapadaviyaan	50
 श्रोत्रपदवियों	shrotrapadaviyon	50
