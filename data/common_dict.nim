@@ -38,3 +38,5 @@ proc getCommonDict*(): Table[string, seq[string]] =
   include categories/aksharantar_frequent
   include categories/aksharantar_english
   include categories/abbreviations_passthrough
+  include categories/name
+  include categories/dictionary_fixes

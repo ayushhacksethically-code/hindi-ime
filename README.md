@@ -2,6 +2,8 @@
 
 A fast, offline-first Hinglish → Devanagari transliteration system for Linux, built on Nim + Fcitx5 + Rime.
 
+![Hindi IME Live Demo](docs/demo.gif)
+
 ## Why This Exists
 
 Linux में वो चीज़ नहीं मिल रही थी जो चीज़ मुझे चाहिए थी। जोकि मैं एक WhatsApp उपयोगकर्ता हूँ, इसलिए मैं Hinglish में लिखा करता था — परन्तु सोचा कि चलो हिन्दी देवनागरी में लिख लेते। नोट्स तो जैसा मैंने MS Word में feel किया था वैसा नहीं रहा, क्यूँकि यहाँ readymade ibus etc. के नियम strict थे — या भले न हों — परन्तु लिखने में flow टूट रहा था। इसलिए मैंने ये तैयार किया, AI के सहारे।
@@ -35,16 +37,16 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 
 ## Project Stats
 
+[![KWoC 2024-25](https://img.shields.io/badge/KWoC-2024--25-0052cc?style=flat-square&logo=git)](https://kwoc.kossiitkgp.org)
 ![Started](https://img.shields.io/github/created-at/ayushhacksethically-code/hindi-ime?style=flat-square&label=Project%20Started&color=blue)
 ![Latest Release](https://img.shields.io/github/v/release/ayushhacksethically-code/hindi-ime?style=flat-square&label=Latest%20Release&color=green)
 ![Commits](https://img.shields.io/github/commit-activity/t/ayushhacksethically-code/hindi-ime?style=flat-square&label=Commits)
 ![Stars](https://img.shields.io/github/stars/ayushhacksethically-code/hindi-ime?style=flat-square&label=Stars)
 
 - **Latest Release**: `v1.2.0`
-- **Total Commits**: 48 (22 on README.md)
-- **Dictionary entries**: 211,790
+- **Dictionary entries**: 212,168
 - **Unique words**: 96,185 (192,771 Roman transliteration keys)
-- **Dictionary file**: 7.3 MB
+- **Dictionary file**: 7.6 MB
 - **Source code (tracked)**: ~8.4 MB
 - **Full clone (with history)**: ~41 MB
 
@@ -257,19 +259,16 @@ hindi-ime/
 └── docs/               Additional docs
 ```
 
-## Credits
+## Kharagpur Winter of Code (KWoC 2024-25)
 
-- **Concept, direction, testing**: Ayush Singh
-- **AI assistance**: Gemini (Google) + DeepSeek
-- **Built with**: Nim, Rime, Fcitx5
-- **Dictionary**: Hindi WordNet (IIT Bombay, GPL)
-- **Inspiration**: Google Input Tools (2009-2018)
+We are officially participating in **KWoC 2024-25** organized by KOSS, IIT Kharagpur! Student contributors are welcome to explore and pick up curated issues:
 
-## License
+- [Issue #6: Curate and Integrate 100+ High-Frequency Hinglish Chat Slang & Conversational Verbs](https://github.com/ayushhacksethically-code/hindi-ime/issues/6) (`kwoc`, `difficulty: medium`)
+- [Issue #7: Build Comprehensive Automated Accuracy Benchmark Suite (200+ Real Sentences)](https://github.com/ayushhacksethically-code/hindi-ime/issues/7) (`kwoc`, `difficulty: hard`, `testing`)
+- [Issue #8: Create Arch Linux (AUR) PKGBUILD and Debian (.deb) Packaging Automation](https://github.com/ayushhacksethically-code/hindi-ime/issues/8) (`kwoc`, `difficulty: hard`)
+- [Issue #9: Ambiguity Resolution & Context-Aware Disambiguation for Colliding Phonetic Keys](https://github.com/ayushhacksethically-code/hindi-ime/issues/9) (`kwoc`, `difficulty: hard`)
 
-GPL-3.0 — see [LICENSE](LICENSE)
-
-Licensed under GPL-3.0 because dictionary data is derived from Hindi WordNet (IIT Bombay, GPL).
+Please review our [CONTRIBUTING.md](CONTRIBUTING.md) guidelines before submitting PRs.
 
 ## Contributing
 
@@ -281,3 +280,17 @@ Pull requests welcome! Especially for:
 - Bug fixes
 
 Open an issue first for major changes.
+
+## Credits
+
+- **Concept, direction, testing**: Project Maintainer & Community Contributors
+- **AI assistance**: Gemini (Google) + DeepSeek
+- **Built with**: Nim, Rime, Fcitx5
+- **Dictionary**: Hindi WordNet (IIT Bombay, GPL)
+- **Inspiration**: Google Input Tools (2009-2018)
+
+## License
+
+GPL-3.0 — see [LICENSE](LICENSE)
+
+Licensed under GPL-3.0 because dictionary data is derived from Hindi WordNet (IIT Bombay, GPL).

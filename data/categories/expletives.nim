@@ -20,18 +20,16 @@ result["bhenchod"] = @["बहनचोद"]
 result["behanchod"] = @["बहनचोद"]
 
 result["madarchod"] = @["मादरचोद"]
-result["madarchod"] = @["मादरचोद"]
 
 result["chutiya"] = @["चूतिया"]
 result["chutiye"] = @["चूतिये"]
 result["chutiyon"] = @["चूतियों"]
 result["chut"] = @["चूत"]
 
-result["gaand"] = @["गांड"]
-result["gand"] = @["गांड"]
-result["gaandu"] = @["गांडू"]
+result["gaand"] = @["गांड", "गाँड"]
+result["gand"] = @["गांड", "गंद"]
+result["gaandu"] = @["गांडू", "गाँडू"]
 result["gandu"] = @["गांडू"]
-result["gaandu"] = @["गांडू"]
 
 result["harami"] = @["हरामी"]
 result["haramiyon"] = @["हरामियों"]
