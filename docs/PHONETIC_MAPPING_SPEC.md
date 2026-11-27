@@ -189,7 +189,10 @@ The nukta key `/` can follow any consonant and adds U+093C. Seven nukta consonan
 
 | Input | Output | Unicode | Notes |
 |:---|:---:|:---|:---|
-| `.l` (optional) | ळ | U+0933 | Used in Marathi and Vedic text. Not a standard Hindi letter. ऱ (U+0931), ऩ (U+0929) and ऴ (U+0934) are not mapped. |
+| `.l` (optional) | ळ | U+0933 | Used in Marathi and Vedic text. |
+| `.rr` (optional) | ऱ | U+0931 | Devanagari letter RRA (Marathi/Newari). |
+
+*Note:* ऩ (U+0929) and ऴ (U+0934) are not mapped.
 
 ### 4.10 Coverage Check
 - क-वर्ग 5 + च-वर्ग 5 + ट-वर्ग 5 + त-वर्ग 5 + प-वर्ग 5 = 25 stop consonants.
@@ -207,6 +210,8 @@ In accordance with Design Principle 1 (lowercase only, no Shift needed for Hindi
 | `.m` | ं | U+0902 | Anusvara | Follows an open consonant, closed vowel or matra. | `an.k` → अंक, `pa.nkh` → पंख |
 | `;m` | ँ | U+0901 | Candrabindu | Semicolon prefix for nasalized vowels (replaces unavailable Shift `~`). | `a;mkh` → आँख, `ha;ms` → हँस |
 | `;h` | ः | U+0903 | Visarga | Semicolon prefix for visarga (replaces Shift `:`). | `pratah;h` → प्रातः, `du;kh` → दुःख |
+| `;j` | - | U+200D | Zero Width Joiner (ZWJ) | Unicode 17.0 Rule R14: Forces explicit half-form or eyelash-RA. | `kx;jsh` → क्‍श, `rx;jya` → र्‍य |
+| `;n` | - | U+200C | Zero Width Non-Joiner (ZWNJ) | Unicode 17.0 Rule R13: Blocks conjunct ligature, keeps visible halant. | `kx;nsh` → क्‌श |
 | `x` | ् | U+094D | Explicit Virama | Forces a visible halant without joining the next character. | `kx` → क्, `bhagavanx` → भगवन् |
 | `;a` | ऽ | U+093D | Avagraha | Semicolon prefix for vowel elision in Sanskrit/Hindi hymns. | `so;aham` → सोऽहम् |
 | `;om` | ॐ | U+0950 | Sacred Om | Direct ligature sequence for Om. | `;om` → ॐ |
@@ -346,6 +351,13 @@ This test suite covers all edge cases, disambiguation boundaries, and morphologi
 | **T33** | `du;kh` | द + ु + ः + ख | दुःख | Medial visarga `;h` |
 | **T34** | `kx` | क + ् | क् | Explicit halant `x` closes without joining |
 | **T35** | `yeh sundar hai.` | यह सुन्दर है। | यह सुन्दर है। | Purna Virama `.` at sentence end |
+| **T36** | `kx;nsh` | क + ् + ZWNJ + श | क्‌श | Unicode 17.0 ZWNJ `;n` prevents conjunct ligature (R13) |
+| **T37** | `kx;jsh` | क + ् + ZWJ + श | क्‍श | Unicode 17.0 ZWJ `;j` forces half-consonant form (R14) |
+| **T38** | `rx;jya` | र + ् + ZWJ + य | र्‍य | Unicode 17.0 Eyelash-RA with ZWJ `;j` (R5a) |
+| **T39** | `psya` | प + ् + स + ् + य | प्स्य | Unicode 17.0 canonical multi-consonant cluster (Fig 12-3) |
+| **T40** | `strya` | स + ् + त + ् + र + ् + य | स्त्र्य | Unicode 17.0 complex 3-consonant cluster (R12/Table 12-5) |
+| **T41** | `raa.s.tr` | र + ा + ष + ् + ट + ् + र | राष्ट्र | Chhatra-paden retroflex compound |
+| **T42** | `.rr` | ऱ | ऱ | Devanagari letter RRA U+0931 |
 
 ---
 

@@ -95,6 +95,18 @@ proc transliterate*(engine: var PhoneticEngine, input: string): string =
         i += 2
         engine.context = ContextA
         continue
+      elif matchPrefix(";j"):
+        # Unicode 17.0: Zero Width Joiner (ZWJ U+200D) for explicit half-forms / eyelash-RA
+        res.add("\u200D")
+        i += 2
+        engine.context = ContextA
+        continue
+      elif matchPrefix(";n"):
+        # Unicode 17.0: Zero Width Non-Joiner (ZWNJ U+200C) for explicit halant / preventing ligatures
+        res.add("\u200C")
+        i += 2
+        engine.context = ContextA
+        continue
       elif i + 1 < n and input[i + 1] in {'0'..'9'}:
         # Devanagari numerals
         let devDigits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"]
@@ -149,6 +161,12 @@ proc transliterate*(engine: var PhoneticEngine, input: string): string =
         if engine.context == ContextB: res.add("्")
         res.add("ड")
         i += 2
+        engine.context = ContextB
+        continue
+      elif matchPrefix(".rr"):
+        if engine.context == ContextB: res.add("्")
+        res.add("ऱ")
+        i += 3
         engine.context = ContextB
         continue
       elif matchPrefix(".rh"):

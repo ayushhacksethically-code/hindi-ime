@@ -69,6 +69,14 @@ local function transliterate(input)
                 table.insert(res, "ऽ")
                 i = i + 2
                 context = 0
+            elseif matchPrefix(";j") then
+                table.insert(res, "\226\128\141") -- U+200D ZWJ
+                i = i + 2
+                context = 0
+            elseif matchPrefix(";n") then
+                table.insert(res, "\226\128\140") -- U+200C ZWNJ
+                i = i + 2
+                context = 0
             elseif i + 1 <= n and input:sub(i + 1, i + 1):match("%d") then
                 local devDigits = {"०", "१", "२", "३", "४", "५", "६", "७", "८", "९"}
                 local digitVal = tonumber(input:sub(i + 1, i + 1))
@@ -119,6 +127,11 @@ local function transliterate(input)
                 if context == 1 then table.insert(res, "्") end
                 table.insert(res, "ड")
                 i = i + 2
+                context = 1
+            elseif matchPrefix(".rr") then
+                if context == 1 then table.insert(res, "्") end
+                table.insert(res, "ऱ")
+                i = i + 3
                 context = 1
             elseif matchPrefix(".rh") then
                 if context == 1 then table.insert(res, "्") end
@@ -355,9 +368,14 @@ local function translator(input, seg)
     if dev and dev ~= "" then
         log_debug("Input: '" .. input .. "' -> Output: '" .. dev .. "'")
         if Candidate then
-            local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari")
-            cand.quality = 100 -- Ensure top rank
-            yield(cand)
+            -- If dev contains unmapped ASCII letters (e.g. untransliterated 'c' in 'doctor'),
+            -- do not yield it as top rank so dictionary loanwords can take precedence.
+            local has_ascii = dev:match("[a-zA-Z]") ~= nil
+            if not has_ascii then
+                local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari")
+                cand.quality = 100 -- Ensure top rank for valid Devanagari
+                yield(cand)
+            end
         end
     end
 end

@@ -44,7 +44,14 @@ const testCases: seq[TestCase] = @[
   ("T32", "aa;mkh", "आँख", "Candrabindu ;m on independent vowel aa"),
   ("T33", "du;kh", "दुःख", "Medial visarga ; before consonant"),
   ("T34", "kx", "क्", "Explicit halant x closes without joining"),
-  ("T35", "yah sundar hai.", "यह सुन्दर है।", "Purna Virama . at sentence end")
+  ("T35", "yah sundar hai.", "यह सुन्दर है।", "Purna Virama . at sentence end"),
+  ("T36", "kx;nsh", "क्‌श", "Unicode 17.0 ZWNJ ;n prevents conjunct ligature (R13)"),
+  ("T37", "kx;jsh", "क्‍श", "Unicode 17.0 ZWJ ;j forces half-consonant form (R14)"),
+  ("T38", "rx;jya", "र्‍य", "Unicode 17.0 Eyelash-RA with ZWJ ;j (R5a)"),
+  ("T39", "psya", "प्स्य", "Unicode 17.0 canonical multi-consonant cluster (Fig 12-3)"),
+  ("T40", "strya", "स्त्र्य", "Unicode 17.0 complex 3-consonant cluster (R12/Table 12-5)"),
+  ("T41", "raa.s.tr", "राष्ट्र", "Chhatra-paden retroflex compound"),
+  ("T42", ".rr", "ऱ", "Devanagari letter RRA U+0931")
 ]
 
 proc runTests(): bool =

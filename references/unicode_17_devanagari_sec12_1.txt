@@ -1,0 +1,564 @@
+12.1 Devanagari
+12.1.1 Devanagari: U+0900–U+097F
+
+The Devanagari script is used for writing classical Sanskrit and its modern historical derivative, Hindi. Extensions to the Sanskrit repertoire are used to write other related languages of India (such as Marathi) and of Nepal (Nepali). In addition, the Devanagari script is used to write the following languages: Awadhi, Bagheli, Bhatneri, Bhili, Bihari, Braj Bhasha, Chhattisgarhi, Garhwali, Gondi (Betul, Chhindwara, and Mandla dialects), Harauti, Ho, Jaipuri, Kachchhi, Kanauji, Konkani, Kului, Kumaoni, Kurku, Kurukh, Marwari, Mundari, Newari, Palpa, and Santali.
+
+All other Indic scripts, as well as the Sinhala script of Sri Lanka, the Tibetan script, and the Southeast Asian scripts, are historically connected with the Devanagari script as descendants of the ancient Brahmi script. The entire family of scripts shares a large number of structural features.
+
+The principles of the Indic scripts are covered in some detail in this introduction to the Devanagari script. The remaining introductions to the Indic scripts are abbreviated but highlight any differences from Devanagari where appropriate.
+
+Standards. The Devanagari block of the Unicode Standard is based on ISCII-1988 (Indian Script Code for Information Interchange). The ISCII standard of 1988 differs from and is an update of earlier ISCII standards issued in 1983 and 1986.
+
+The Unicode Standard encodes Devanagari characters in the same relative positions as those coded in positions A0–F416 in the ISCII-1988 standard. The same character code layout is followed for eight other Indic scripts in the Unicode Standard: Bengali/Bangla, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, and Malayalam. This parallel code layout emphasizes the structural similarities of the Brahmi scripts and follows the stated intention of the Indian coding standards to enable one-to-one mappings between analogous coding positions in different scripts in the family. Sinhala, Tibetan, Thai, Lao, Khmer, Myanmar, and other scripts depart to a greater extent from the Devanagari structural pattern, so the Unicode Standard does not attempt to provide any direct mappings for these scripts to the Devanagari order.
+
+In November 1991, at the time The Unicode Standard, Version 1.0, was published, the Bureau of Indian Standards published a new version of ISCII in Indian Standard (IS) 13194:1991. This new version partially modified the layout and repertoire of the ISCII-1988 standard. Because of these events, the Unicode Standard does not precisely follow the layout of the current version of ISCII. Nevertheless, the Unicode Standard remains a superset of the ISCII-1991 repertoire. Modern, non-Vedic texts encoded with ISCII-1991 may be automatically converted to Unicode code points and back to their original encoding without loss of information. The Vedic extension characters defined in IS 13194:1991 Annex G—Extended Character Set for Vedic are now fully covered by the Unicode Standard, but the conversions between ISCII and Unicode code points in some cases are more complex than for modern texts.
+
+Encoding Principles. The writing systems that employ Devanagari and other Indic scripts constitute abugidas—a cross between syllabic writing systems and alphabetic writing systems. The effective unit of these writing systems is the orthographic syllable, consisting of a consonant and vowel (CV) core and, optionally, one or more preceding consonants, with a canonical structure of (((C)C)C)V. The orthographic syllable need not correspond exactly with a phonological syllable, especially when a consonant cluster is involved, but the writing system is built on phonological principles and tends to correspond quite closely to pronunciation.
+
+The orthographic syllable is built up of alphabetic pieces, the actual letters of the Devanagari script. These pieces consist of three distinct character types: consonant letters, independent vowels, and dependent vowel signs. In a text sequence, these characters are stored in logical (phonetic) order. Consonant letters by themselves constitute a CV unit, where the V is an inherent vowel, whose exact phonetic value may vary by writing system. Independent vowels also constitute a CV unit, where the C is considered to be null.
+
+A dependent vowel sign is used to represent a V in CV units where C is not null and V is not the inherent vowel. CV units are not represented by sequences of a consonant followed by virama followed by independent vowel. In some cases, a phonological diphthong (such as Hindi जाओ /jāo/) is actually written as two orthographic CV units, where the second of these units is an independent vowel letter, whose C is considered to be null.
+12.1.2 Principles of the Devanagari Script
+
+Rendering Devanagari Characters. Devanagari characters, like characters from many other scripts, can combine or change shape depending on their context. A character’s appearance is affected by its ordering with respect to other characters, the font used to render the character, and the application or system environment. These variables can cause the appearance of Devanagari characters to differ from their nominal glyphs (used in the code charts).
+
+Additionally, a few Devanagari characters cause a change in the order of the displayed characters. This reordering is not commonly seen in non-Indic scripts and occurs independently of any bidirectional character reordering that might be required.
+
+Consonant Letters. Each consonant letter represents a single consonantal sound but also has the peculiarity of having an inherent vowel, generally the short vowel /a/ in Devanagari and the other Indic scripts. Thus U+0915 क DEVANAGARI LETTER KA represents not just /k/ but also /ka/. In the presence of a dependent vowel, however, the inherent vowel associated with a consonant letter is overridden by the dependent vowel.
+
+Consonant letters may also be rendered as half-forms, which are presentation forms used within an orthographic syllable to depict initial consonants in a consonant cluster. These half-forms do not have an inherent vowel. Their rendered forms in Devanagari often resemble the full consonant but are missing the vertical stem, which marks a syllabic core. The stem glyph is graphically and historically related to the sign denoting the inherent /a/ vowel, as discussed later in this section.
+
+Some Devanagari consonant letters have alternative presentation forms whose choice depends on neighboring consonants. This variability is especially notable for U+0930 र DEVANAGARI LETTER RA, which has numerous different forms, both as the initial element and as the final element of a consonant cluster. Only the nominal forms, rather than the contextual alternatives, are depicted in the code charts.
+
+The traditional Sanskrit/Devanagari alphabetic encoding order for consonants follows articulatory phonetic principles, starting with velar consonants and moving forward to bilabial consonants, followed by liquids and then fricatives. ISCII and the Unicode Standard both observe this traditional order.
+
+Independent Vowel Letters. The independent vowels in Devanagari are letters that stand on their own. The writing system treats independent vowels as orthographic CV syllables in which the consonant is null. The independent vowel letters are used to write syllables that start with a vowel.
+
+Dependent Vowel Signs (Matras). The dependent vowels serve as the common manner of writing noninherent vowels and are generally referred to as vowel signs, or as matras in Sanskrit. The dependent vowels do not stand alone; rather, they are visibly depicted in combination with a base letterform. A single consonant or a consonant cluster may have a dependent vowel applied to it to indicate the vowel quality of the syllable, when it is different from the inherent vowel. Explicit appearance of a dependent vowel in a syllable overrides the inherent vowel of a single consonant letter.
+
+The greatest variation among different Indic scripts is found in the way that the dependent vowels are applied to base letterforms. Devanagari has a collection of nonspacing dependent vowel signs that may appear above or below a consonant letter, as well as spacing dependent vowel signs that may occur to the right or to the left of a consonant letter or consonant cluster. Other Indic scripts generally have one or more of these forms, but what is a nonspacing mark in one script may be a spacing mark in another. Also, some of the Indic scripts have single dependent vowels that are indicated by two or more glyph components—and those glyph components may surround a consonant letter both to the left and to the right or may occur both above and below it.
+
+In modern usage the Devanagari script has only one character denoting a left-side dependent vowel sign: U+093F ◌ि DEVANAGARI VOWEL SIGN I. In the historic Prishthamatra orthography, Devanagari also made use of one additional left-side dependent vowel sign: U+094E ◌ॎ DEVANAGARI VOWEL SIGN PRISHTHAMATRA E. Other Indic scripts either have no such vowel signs (Telugu and Kannada) or include as many as three of these signs (Bengali/Bangla, Tamil, and Malayalam).
+
+Vowel Letters. Vowel letters are encoded atomically in Unicode, even if they can be analyzed visually as consisting of multiple parts. Table 12-1 shows vowel letters that can be analyzed, the single code point that should be used to represent them in text, and the sequence of code points resulting from analysis that should not be used.
+Table 12-1. Devanagari Vowel Letters
+For	Use	Do Not Use
+ऄ	U+0904 DEVANAGARI LETTER SHORT A	<0905 अ, 0946 ◌ॆ>
+आ	U+0906 DEVANAGARI LETTER AA	<0905 अ, 093E ◌ा>
+ई	U+0908 DEVANAGARI LETTER II	<0930 र, 094D ◌्, 0907 इ>
+ऊ	U+090A DEVANAGARI LETTER UU	<0909 उ, 0941 ◌ु>
+ऍ	U+090D DEVANAGARI LETTER CANDRA E	<090F ए, 0945 ◌ॅ>
+ऎ	U+090E DEVANAGARI LETTER SHORT E	<090F ए, 0946 ◌ॆ>
+ऐ	U+0910 DEVANAGARI LETTER AI	<090F ए, 0947 ◌े>
+ऑ	U+0911 DEVANAGARI LETTER CANDRA O	<0905 अ, 0949 ◌ॉ> or
+<0906 आ, 0945 ◌ॅ>
+ऒ	U+0912 DEVANAGARI LETTER SHORT O	<0905 अ, 094A ◌ॊ> or
+<0906 आ, 0946 ◌ॆ>
+ओ	U+0913 DEVANAGARI LETTER O	<0905 अ, 094B ◌ो> or
+<0906 आ, 0947 ◌े>
+औ	U+0914 DEVANAGARI LETTER AU	<0905 अ, 094C ◌ौ> or
+<0906 आ, 0948 ◌ै>
+ॲ	U+0972 DEVANAGARI LETTER CANDRA A	<0905 अ, 0945 ◌ॅ>
+ॳ	U+0973 DEVANAGARI LETTER OE	<0905 अ, 093A ◌ऺ>
+ॴ	U+0974 DEVANAGARI LETTER OOE	<0905 अ, 093B ◌ऻ> or
+<0906 आ, 093A ◌ऺ>
+ॵ	U+0975 DEVANAGARI LETTER AW	<0905 अ, 094F ◌ॏ>
+ॶ	U+0976 DEVANAGARI LETTER UE	<0905 अ, 0956 ◌ॖ>
+ॷ	U+0977 DEVANAGARI LETTER UUE	<0905 अ, 0957 ◌ॗ>
+
+Virama (Halant). Devanagari employs a sign known in Sanskrit as the virama or vowel omission sign. In Hindi, it is called hal or halant, and that term is used in referring to the virama or to a consonant with its vowel suppressed by the virama. The terms are used interchangeably in this section.
+
+The virama sign, U+094D ◌् DEVANAGARI SIGN VIRAMA, nominally serves to cancel (or kill) the inherent vowel of the consonant to which it is applied. When a consonant has lost its inherent vowel by the application of virama, it is known as a dead consonant; in contrast, a live consonant is one that retains its inherent vowel or is written with an explicit dependent vowel sign. In the Unicode Standard, a dead consonant is defined as a sequence consisting of a consonant letter followed by a virama. The default rendering for a dead consonant is to position the virama as a combining mark bound to the consonant letterform.
+
+For example, if Cn denotes the nominal form of consonant C, and Cd denotes the dead consonant form, then a dead consonant is encoded as shown in Figure 12-1.
+Figure 12-1. Dead Consonants in Devanagari
+TAn	+	VIRAMAn	→	TAd
+त	+	◌्	→	त्
+
+It could be assumed that a dead consonant may be combined with a vowel letter or sign to represent a CV orthographic syllable. Some non-Unicode implementations have used this approach; however, this is not done in implementations of the Unicode Standard. Instead, a CV orthographic syllable is represented with a (live) consonant followed by a dependent vowel. A dead consonant should not be followed either by an independent vowel letter or by a dependent vowel sign in an attempt to create an alternative representation of a CV orthographic syllable.
+
+Atomic Representation of Consonant Letters. Consonant letters are encoded atomically in Unicode, even if they can be analyzed visually as consisting of multiple parts. In particular, consonant half forms are dead-consonant forms that often resemble a full consonant form minus a vertical stem. This vertical stem is visually similar to the vowel sign denoting /ā/, U+093E ◌ा DEVANAGARI VOWEL SIGN AA. Table 12-2 shows atomic consonant letters in Devanagari that could be graphically analyzed this way, the single code point that should be used to represent them in text, and the sequence of code points resulting from analysis that should not be used.
+Table 12-2. Devanagari Atomic Consonants
+For	Use	Do Not Use
+ख	U+0916 DEVANAGARI LETTER KHA	<0916 ख, 094D ◌्, 093E ◌ा> or
+<0916 ख, 094D ◌्, 200D , 093E ◌ा>
+ग	U+0917 DEVANAGARI LETTER GA	<0917 ग, 094D ◌्, 093E ◌ा> or
+<0917 ग, 094D ◌्, 200D , 093E ◌ा>
+घ	U+0918 DEVANAGARI LETTER GHA	<0918 घ, 094D ◌्, 093E ◌ा> or
+<0918 घ, 094D ◌्, 200D , 093E ◌ा>
+च	U+091A DEVANAGARI LETTER CA	<091A च, 094D ◌्, 093E ◌ा> or
+<091A च, 094D ◌्, 200D , 093E ◌ा>
+ज	U+091C DEVANAGARI LETTER JA	<091C ज, 094D ◌्, 093E ◌ा> or
+<091C ज, 094D ◌्, 200D , 093E ◌ा>
+झ	U+091D DEVANAGARI LETTER JHA	<091D झ, 094D ◌्, 093E ◌ा> or
+<091D झ, 094D ◌्, 200D , 093E ◌ा>
+ञ	U+091E DEVANAGARI LETTER NYA	<091E ञ, 094D ◌्, 093E ◌ा> or
+<091E ञ, 094D ◌्, 200D , 093E ◌ा>
+ण	U+0923 DEVANAGARI LETTER NNA	<0923 ण, 094D ◌्, 093E ◌ा> or
+<0923 ण, 094D ◌्, 200D , 093E ◌ा>
+त	U+0924 DEVANAGARI LETTER TA	<0924 त, 094D ◌्, 093E ◌ा> or
+<0924 त, 094D ◌्, 200D , 093E ◌ा>
+थ	U+0925 DEVANAGARI LETTER THA	<0925 थ, 094D ◌्, 093E ◌ा> or
+<0925 थ, 094D ◌्, 200D , 093E ◌ा>
+ध	U+0927 DEVANAGARI LETTER DHA	<0927 ध, 094D ◌्, 093E ◌ा> or
+<0927 ध, 094D ◌्, 200D , 093E ◌ा>
+न	U+0928 DEVANAGARI LETTER NA	<0928 न, 094D ◌्, 093E ◌ा> or
+<0928 न, 094D ◌्, 200D , 093E ◌ा>
+ऩ	U+0929 DEVANAGARI LETTER NNNA	<0929 ऩ, 094D ◌्, 093E ◌ा> or
+<0929 ऩ, 094D ◌्, 200D , 093E ◌ा> or
+<0928 न, 093C ◌़, 094D ◌्, 093E ◌ा> or
+<0928 न, 093C ◌़, 094D ◌्, 200D , 093E ◌ा>
+प	U+092A DEVANAGARI LETTER PA	<092A प, 094D ◌्, 093E ◌ा> or
+<092A प, 094D ◌्, 200D , 093E ◌ा>
+ब	U+092C DEVANAGARI LETTER BA	<092C ब, 094D ◌्, 093E ◌ा> or
+<092C ब, 094D ◌्, 200D , 093E ◌ा>
+भ	U+092D DEVANAGARI LETTER BHA	<092D भ, 094D ◌्, 093E ◌ा> or
+<092D भ, 094D ◌्, 200D , 093E ◌ा>
+म	U+092E DEVANAGARI LETTER MA	<092E म, 094D ◌्, 093E ◌ा> or
+<092E म, 094D ◌्, 200D , 093E ◌ा>
+य	U+092F DEVANAGARI LETTER YA	<092F य, 094D ◌्, 093E ◌ा> or
+<092F य, 094D ◌्, 200D , 093E ◌ा>
+ल	U+0932 DEVANAGARI LETTER LA	<0932 ल, 094D ◌्, 093E ◌ा> or
+<0932 ल, 094D ◌्, 200D , 093E ◌ा>
+व	U+0935 DEVANAGARI LETTER VA	<0935 व, 094D ◌्, 093E ◌ा> or
+<0935 व, 094D ◌्, 200D , 093E ◌ा>
+श	U+0936 DEVANAGARI LETTER SHA	<0936 श, 094D ◌्, 093E ◌ा> or
+<0936 श, 094D ◌्, 200D , 093E ◌ा>
+ष	U+0937 DEVANAGARI LETTER SSA	<0937 ष, 094D ◌्, 093E ◌ा> or
+<0937 ष, 094D ◌्, 200D , 093E ◌ा>
+स	U+0938 DEVANAGARI LETTER SA	<0938 स, 094D ◌्, 093E ◌ा> or
+<0938 स, 094D ◌्, 200D , 093E ◌ा>
+ख़	U+0959 DEVANAGARI LETTER KHHA	<0959 ख़, 094D ◌्, 093E ◌ा> or
+<0959 ख़, 094D ◌्, 200D , 093E ◌ा> or
+<0916 ख, 093C ◌़, 094D ◌्, 093E ◌ा> or
+<0916 ख, 093C ◌़, 094D ◌्, 200D , 093E ◌ा>
+ग़	U+095A DEVANAGARI LETTER GHHA	<095A ग़, 094D ◌्, 093E ◌ा> or
+<095A ग़, 094D ◌्, 200D , 093E ◌ा> or
+<0917 ग, 093C ◌़, 094D ◌्, 093E ◌ा> or
+<0917 ग, 093C ◌़, 094D ◌्, 200D , 093E ◌ा>
+ज़	U+095B DEVANAGARI LETTER ZA	<095B ज़, 094D ◌्, 093E ◌ा> or
+<095B ज़, 094D ◌्, 200D , 093E ◌ा> or
+<091C ज, 093C ◌़, 094D ◌्, 093E ◌ा> or
+<091C ज, 093C ◌़, 094D ◌्, 200D , 093E ◌ा>
+य़	U+095F DEVANAGARI LETTER YYA	<095F य़, 094D ◌्, 093E ◌ा> or
+<095F य़, 094D ◌्, 200D , 093E ◌ा> or
+<092F य, 093C ◌़, 094D ◌्, 093E ◌ा> or
+<092F य, 093C ◌़, 094D ◌्, 200D , 093E ◌ा>
+ॹ	U+0979 DEVANAGARI LETTER ZHA	<0979 ॹ, 094D ◌्, 093E ◌ा> or
+<0979 ॹ, 094D ◌्, 200D , 093E ◌ा>
+ॺ	U+097A DEVANAGARI LETTER HEAVY YA	<097A ॺ, 094D ◌्, 093E ◌ा> or
+<097A ॺ, 094D ◌्, 200D , 093E ◌ा>
+ॻ	U+097B DEVANAGARI LETTER GGA	<097B ॻ, 094D ◌्, 093E ◌ा> or
+<097B ॻ, 094D ◌्, 200D , 093E ◌ा>
+ॼ	U+097C DEVANAGARI LETTER JJA	<097C ॼ, 094D ◌्, 093E ◌ा> or
+<097C ॼ, 094D ◌्, 200D , 093E ◌ा>
+ॾ	U+097E DEVANAGARI LETTER DDDA	<097E ॾ, 094D ◌्, 093E ◌ा> or
+<097E ॾ, 094D ◌्, 200D , 093E ◌ा>
+ॿ	U+097F DEVANAGARI LETTER BBA	<097F ॿ, 094D ◌्, 093E ◌ा> or
+<097F ॿ, 094D ◌्, 200D , 093E ◌ा>
+
+The practice of using atomic consonants to represent letters is recommended. Using a half-form plus stems should be avoided.
+
+Consonant Conjuncts. The Indic scripts are noted for a large number of consonant conjunct forms that serve as orthographic abbreviations (ligatures) of two or more adjacent letterforms. This abbreviation takes place only in the context of a consonant cluster. An orthographic consonant cluster is defined as a sequence of characters that represents one or more dead consonants (denoted Cd) followed by a normal, live consonant letter (denoted Cl).
+
+Under normal circumstances, a consonant cluster is depicted with a conjunct glyph if such a glyph is available in the current font. In the absence of a conjunct glyph, the one or more dead consonants that form part of the cluster are depicted using half-form glyphs. In the absence of half-form glyphs, the dead consonants are depicted using the nominal consonant forms combined with visible virama signs (see Figure 12-2).
+Figure 12-2. Conjunct Formations in Devanagari
+(1)	GAd	+	DHAl	→	GAh + DHAn		(3)	KAd	+	SSAl	→	K.SSAn
+	ग्	+	ध	→	ग्ध			क्	+	ष	→	क्ष
+(2)	KAd	+	KAl	→	K.KAn		(4)	RAd	+	KAl	→	KAl + RAsup
+	क्	+	क	→	क्क			र्	+	क	→	र्क
+
+A number of types of conjunct formations appear in these examples: (1) a half-form of GA in its combination with the full form of DHA; (2) a vertical conjunct K.KA; and (3) a fully ligated conjunct K.SSA, in which the components are no longer distinct. In example (4) in Figure 12-2, the dead consonant RAd is depicted with the nonspacing combining mark RAsup (repha).
+
+A consonant conjunct form can take a virama and so become a dead consonant conjunct form. A dead consonant conjunct form can be followed by another consonant letter, and so form a multi-consonant conjunct. For example, Figure 12-3 illustrates a three-consonant conjunct form, P.S.YA.
+Figure 12-3. Multi-Consonant Conjuncts in Devanagari
+PAd	+	SAd	+	YAl	→	P.S.YAn
+प्	+	स्	+	य	→	प्स्य
+
+A well-designed Indic script font may contain hundreds of conjunct glyphs, but they are not encoded as Unicode characters because they are the result of ligation of distinct letters. Indic script rendering software must be able to map appropriate combinations of characters in context to the appropriate conjunct glyphs in fonts.
+
+A dead consonant conjunct may have an appearance like a half form, because the vertical stem of the last consonant is removed. As a result, a live consonant conjunct could be analyzed visually as consisting of the dead, consonant-conjunct half form plus the vowel sign /ā/. As in the case of consonant letters, the live form should not be represented using a half form followed by U+093E ◌ा DEVANAGARI VOWEL SIGN AA. Table 12-3 shows some examples of live consonant conjuncts that exhibit this visual pattern, but that should not be represented with fully analyzed sequences. Table 12-3 also shows the sequence of code points that should be used to represent these conjuncts in text, and the sequence of code points resulting from analysis that should not be used.
+Table 12-3. Devanagari Consonant Conjuncts
+For	Use	Do Not Use
+क्च	<0915 क, 094D ◌्, 091A च>	<0915 क, 094D ◌्, 091A च, 094D ◌्, 093E ◌ा> or
+<0915 क, 094D ◌्, 091A च, 094D ◌्, 200D , 093E ◌ा>
+क्ष	<0915 क, 094D ◌्, 0937 ष>	<0915 क, 094D ◌्, 0937 ष, 094D ◌्, 093E ◌ा> or
+<0915 क, 094D ◌्, 0937 ष, 094D ◌्, 200D , 093E ◌ा>
+त्त	<0924 त, 094D ◌्, 0924 त>	<0924 त, 094D ◌्, 0924 त, 094D ◌्, 093E ◌ा> or
+<0924 त, 094D ◌्, 0924 त, 094D ◌्, 200D , 093E ◌ा>
+न्त	<0928 न, 094D ◌्, 0924 त>	<0928 न, 094D ◌्, 0924 त, 094D ◌्, 093E ◌ा> or
+<0928 न, 094D ◌्, 0924 त, 094D ◌्, 200D , 093E ◌ा>
+
+Note that these are illustrative examples only. There are many consonant conjuncts that could be visually analyzed in the same way, and the same principle applies to all such cases: these should not be represented as dead conjunct plus vowel sign sequences. The practice of using atomic consonants to represent letters is recommended. Using a half-form plus stems should be avoided.
+
+Explicit Virama (Halant). Normally a virama character serves to create dead consonants that are, in turn, combined with subsequent consonants to form conjuncts. This behavior usually results in a virama sign not being depicted visually. Occasionally, this default behavior is not desired when a dead consonant should be excluded from conjunct formation, in which case the virama sign is visibly rendered. To accomplish this goal, the Unicode Standard adopts the convention of placing the character U+200C ZERO WIDTH NON-JOINER immediately after the encoded dead consonant that is to be excluded from conjunct formation. In this case, the virama sign is always depicted as appropriate for the consonant to which it is attached.
+
+For example, in Figure 12-4, the use of ZERO WIDTH NON-JOINER prevents the default formation of the conjunct form क्ष (K.SSAn).
+Figure 12-4. Preventing Conjunct Forms in Devanagari
+KAd	+	ZWNJ	+	SSAl	→	KAd + SSAn
+क्	+		+	ष	→	क्ष
+
+Explicit Half-Consonants. When a dead consonant participates in forming a conjunct, the dead consonant form is often absorbed into the conjunct form, such that it is no longer distinctly visible. In other contexts, the dead consonant may remain visible as a half-consonant form. In general, a half-consonant form is distinguished from the nominal consonant form by the loss of its inherent vowel stem, a vertical stem appearing to the right side of the consonant form. In other cases, the vertical stem remains but some part of its right-side geometry is missing.
+
+In certain cases, it is desirable to prevent a dead consonant from assuming full conjunct formation yet still not appear with an explicit virama. In these cases, the half-form of the consonant is used. To explicitly encode a half-consonant form, the Unicode Standard adopts the convention of placing the character U+200D ZERO WIDTH JOINER immediately after the encoded dead consonant. The ZERO WIDTH JOINER denotes a nonvisible letter that presents linking or cursive joining behavior on either side (that is, to the previous or following letter). Therefore, in the present context, the ZERO WIDTH JOINER may be considered to present a context to which a preceding dead consonant may join so as to create the half-form of the consonant.
+
+For example, if Ch denotes the half-form glyph of consonant C, then a half-consonant form is represented as shown in Figure 12-5.
+Figure 12-5. Half-Consonants in Devanagari
+KAd	+	ZWJ	+	SSAl	→	KAh + SSAn
+क्	+		+	ष	→	क्ष
+
+In the absence of the ZERO WIDTH JOINER, the sequence in Figure 12-5 would normally produce the full conjunct form क्ष (K.SSAn).
+
+This encoding of half-consonant forms also applies in the absence of a base letterform. That is, this technique may be used to encode independent half-forms, as shown in Figure 12-6.
+Figure 12-6. Independent Half-Forms in Devanagari
+GAd	+	ZWJ	→	GAh
+ग्	+		→	ग्
+
+Other Indic scripts have similar half-forms for the initial consonants of a conjunct. Some, such as Oriya, also have similar half-forms for the final consonants; those are represented as shown in Figure 12-7.
+Figure 12-7. Half-Consonants in Oriya
+NGAn	+	ZWJ	+	VIRAMA	+	KAl	→	NGAl + KAh
+ଙ	+		+	◌୍	+	କ	→	ଙ୍କ
+
+In the absence of the ZERO WIDTH JOINER, the sequence in Figure 12-7 would normally produce the full conjunct form ଙ୍କ (NG.KAn).
+
+Consonant Forms. In summary, each consonant may be encoded such that it denotes a live consonant, a dead consonant that may be absorbed into a conjunct, the half-form of a dead consonant, or a dead consonant with an overt halant that does not get absorbed into a conjunct (see Figure 12-8).
+Figure 12-8. Consonant Forms in Devanagari and Oriya
+क	+	◌्	 	 	+	ष	→	क्ष	K.SSAn
+क	+	◌्	+		+	ष	→	क्ष	KAh + SSAn
+क	+	◌्	+		+	ष	→	क्ष	KAd + SSAn
+ଙ	+	◌୍	 	 	+	କ	→	ଙ୍କ	NG.KAn
+ଙ	+		+	◌୍	+	କ	→	ଙ୍କ	NGAn + KAh
+ଙ	+	◌୍	+		+	କ	→	ଙ୍କ	NGAd + KAn
+
+As the rendering of conjuncts and half-forms depends on the availability of glyphs in the font, the following fallback strategy should be employed:
+
+    If the coded character sequence would normally render with a full conjunct, but such a conjunct is not available, the fallback rendering is to use half-forms. If those are not available, the fallback rendering should use an explicit (visible) virama.
+    If the coded character sequence would normally render with a half-form (it contains a ZWJ), but half-forms are not available, the fallback rendering should use an explicit (visible) virama.
+
+12.1.3 Rendering Devanagari
+
+Rules for Rendering. This section provides more formal and detailed rules for minimal rendering of Devanagari as part of a plain text sequence. It describes the mapping between Unicode characters and the glyphs in a Devanagari font. It also describes the combining and ordering of those glyphs.
+
+These rules provide minimal requirements for legibly rendering interchanged Devanagari text. As with any script, a more complex procedure can add rendering characteristics, depending on the font and application.
+
+    In a font that is capable of rendering Devanagari, the number of glyphs is greater than the number of Devanagari characters.
+
+Notation. In the next set of rules, the following notation applies:
+
+    Cn	Nominal glyph form of consonant C as it appears in the code charts.
+    Cl	A live consonant, depicted identically to Cn.
+    Cd	Glyph depicting the dead consonant form of consonant C.
+    Ch	Glyph depicting the half-consonant form of consonant C.
+    Ln	Nominal glyph form of a conjunct ligature consisting of two or more component consonants. A conjunct ligature composed of two consonants X and Y is also denoted X.Yn.
+    RAsup	A nonspacing combining mark glyph form of U+0930 र DEVANAGARI LETTER RA positioned above or attached to the upper part of a base glyph form. This form is also known as repha.
+    RAsub	A nonspacing combining mark glyph form of U+0930 र DEVANAGARI LETTER RA positioned below or attached to the lower part of a base glyph form.
+    Vvs	Glyph depicting the dependent vowel sign form of a vowel V.
+    VIRAMAn	The nominal glyph form of the nonspacing combining mark depicting U+094D ◌् DEVANAGARI SIGN VIRAMA.
+
+A virama character is not always depicted. When it is depicted, it adopts this nonspacing mark form.
+
+Dead Consonant Rule. The following rule logically precedes the application of any other rule to form a dead consonant. Once formed, a dead consonant may be subject to other rules described next.
+
+R1 When a consonant Cn precedes a VIRAMAn, it is considered to be a dead consonant Cd. A consonant Cn that does not precede VIRAMAn is considered to be a live consonant Cl.
+TAn	+	VIRAMAn	→	TAd
+त	+	◌्	→	त्
+
+Consonant RA Rules. The character U+0930 र DEVANAGARI LETTER RA takes one of a number of visual forms depending on its context in a consonant cluster. By default, this letter is depicted with its nominal glyph form (as shown in the code charts). In some contexts, it is depicted using one of two nonspacing glyph forms that combine with a base letterform.
+
+R2 If the dead consonant RAd precedes a consonant, then it is replaced by the superscript nonspacing mark RAsup , which is positioned so that it applies to the logically subsequent element in the memory representation.
+RAd	+	KAl	→	KAl	+	RAsup		Displayed
+Output
+र्	+	क	→	क	+	र्◌	→	र्क
+RA¹d	+	RA²d	→	RA²d	+	RA¹sup		
+र्	+	र्	→	र्	+	र्◌	→	र्र्
+
+R3 If the superscript mark RAsup is to be applied to a dead consonant and that dead consonant is combined with another consonant to form a conjunct ligature, then the mark is positioned so that it applies to the conjunct ligature form as a whole.
+RAd	+	JAd	+	NYAl	→	J.NYAn	+	RAsup		Displayed
+Output
+र्	+	ज्	+	ञ	→	ज्ञ	+	र्◌	→	र्ज्ञ
+
+R4 If the superscript mark RAsup is to be applied to a dead consonant that is subsequently replaced by its half-consonant form, then the mark is positioned so that it applies to the form that serves as the base of the consonant cluster.
+RAd	+	GAd	+	GHAl	→	GAh	+	GHAl	+	RAsup		Displayed
+Output
+र्	+	ग्	+	घ	→	ग्	+	घ	+	र्◌	→	र्ग्घ
+
+R5 In conformance with the ISCII standard, the half-consonant form RRAh is represented as eyelash-RA. This form of RA is commonly used in writing Marathi and Newari.
+RRAn	+	VIRAMAn	→	RRAh
+ऱ	+	◌्	→	ऱ्
+
+R5a For compatibility with The Unicode Standard, Version 2.0, if the dead consonant RAd precedes ZERO WIDTH JOINER, then the half-consonant form RAh , depicted as eyelash-RA, is used instead of RAsup .
+RAd	+	ZWJ	→	RAh
+र्	+		→	र्
+
+R6 Except for the dead consonant RAd , when a dead consonant Cd precedes the live consonant RAl, then Cd is replaced with its nominal form Cn , and RA is replaced by the subscript nonspacing mark RAsub, which is positioned so that it applies to Cn.
+TTHAd	+	RAl	→	TTHAn	+	RAsub		Displayed
+Output
+ठ्	+	र	→	ठ	+	◌्र	→	ठ्र
+
+R7 For certain consonants, the mark RAsub may graphically combine with the consonant to form a conjunct ligature form. These combinations, such as the one shown here, are further addressed by the ligature rules described shortly.
+PHAd	+	RAl	→	PHAn	+	RAsub		Displayed
+Output
+फ्	+	र	→	फ	+	◌्र	→	फ्र
+
+R8 If a dead consonant (other than RAd ) precedes RAd , then the substitution of RA for RAsub is performed as described above; however, the VIRAMA that formed RAd remains so as to form a dead consonant conjunct form. A dead consonant conjunct form that contains an absorbed RAd may subsequently combine to form a multipart conjunct form.
+TAd	+	RAd	→	TAn	+	RAsub	+	VIRAMAn	→	T.RAd
+त्	+	र्	→	त	+	◌्र	+	◌्	→	त्र्
+T.RAd	+	YAl	→	T.R.YAn
+त्र्	+	य	→	त्र्य
+
+Modifier Mark Rules. In addition to vowel signs, three other types of combining marks may be applied to a component of an orthographic syllable or to the syllable as a whole: nukta, bindus, and svaras (such as U+0951 ◌॑ DEVANAGARI STRESS SIGN UDATTA and U+0952 ◌॒ DEVANAGARI STRESS SIGN ANUDATTA).
+
+R9 The nukta sign, which modifies a consonant form, is placed immediately after the consonant in the memory representation and is attached to that consonant in rendering. If the consonant represents a dead consonant, then NUKTA should precede VIRAMA in the memory representation.
+KAn	+	NUKTAn	+	VIRAMAn	→	QAd
+क	+	◌़	+	◌्	→	क़्
+
+R10 Other modifying marks, in particular bindus and svaras, apply to the orthographic syllable as a whole and should follow (in the memory representation) all other characters that constitute the syllable. The bindus should follow any vowel signs, and the svaras should come last. A bindu and svara are placed side by side when they coexist on top of an orthographic syllable; the horizontal order may vary according to typographic concerns.
+KAn	+	AAvs	+	CANDRABINDUn		
+क	+	◌ा	+	◌ँ	→	काँ
+
+Ligature Rules. Subsequent to the application of the rules just described, a set of rules governing ligature formation apply. The precise application of these rules depends on the availability of glyphs in the current font being used to display the text.
+
+R11 If a dead consonant immediately precedes another dead consonant or a live consonant, then the first dead consonant may join the subsequent element to form a two-part conjunct ligature form.
+JAd	+	NYAl	→	J.NYAn		TTAd	+	TTHAl	→	TT.TTHAn
+ज्	+	ञ	→	ज्ञ		ट्	+	ठ	→	ट्ठ
+
+R12 A conjunct ligature form can itself behave as a dead consonant and enter into further, more complex ligatures. A conjunct ligature form can also produce a half-form.
+SAd	+	TAd	+	RAn	→	SAd	+	T.RAn	→	S.T.RAn
+स्	+	त्	+	र	→	स्	+	त्र	→	स्त्र
+K.SSAd	+	YAl	→	K.SSh + YAn
+क्ष्	+	य	→	क्ष्य
+
+R13 If a nominal consonant or conjunct ligature form precedes RAsub as a result of the application of rule R6, then the consonant or ligature form may join with RAsub to form a multipart conjunct ligature (see rule R6 for more information).
+KAn	+	RAsub	→	K.RAn		PHAn	+	RAsub	→	PH.RAn
+क	+	◌्र	→	क्र		फ	+	◌्र	→	फ्र
+
+R14 In some cases, other combining marks will combine with a base consonant, either attaching at a nonstandard location or changing shape. In minimal rendering, there are only two cases: RAl with Uvs or UUvs.
+RAl	+	Uvs	→	RUn		RAl	+	UUvs	→	RUUn
+र	+	◌ु	→	रु		र	+	◌ू	→	रू
+
+Memory Representation and Rendering Order. The storage of plain text in Devanagari and all other Indic scripts generally follows phonetic order; that is, a CV syllable with a dependent vowel is always encoded as a consonant letter C followed by a vowel sign V in the memory representation. This order is employed by the ISCII standard and corresponds to both the phonetic order and the keying order of textual data (see Figure 12-9).
+Figure 12-9. Rendering Order in Devanagari
+Character Order		Glyph Order
+KAn	+	Ivs	→	Ivs	+	KAn
+क	+	◌ि	→	कि
+
+Because Devanagari and other Indic scripts have some dependent vowels that must be depicted to the left side of their consonant letter, the software that renders the Indic scripts must be able to reorder elements in mapping from the logical (character) store to the presentational (glyph) rendering. For example, if Cn denotes the nominal form of consonant C, and Vvs denotes a left-side dependent vowel sign form of vowel V, then a reordering of glyphs with respect to encoded characters occurs as just shown.
+
+R15 When the dependent vowel Ivs is used to override the inherent vowel of a syllable, it is always written to the extreme left of the orthographic syllable. If the orthographic syllable contains a consonant cluster, then this vowel is always depicted to the left of that cluster.
+TAd	+	RAl	+	Ivs	→	T.RAn	+	Ivs	→	Ivs + T.RAn
+त्	+	र	+	◌ि	→	त्र	+	◌ि	→	त्रि
+
+R16 The presence of an explicit virama (either caused by a ZWNJ or by the absence of a conjunct in the font) blocks this reordering, and the dependent vowel Ivs is rendered after the rightmost such explicit virama.
+TAd	+	ZWNJ	+	RAl	+	Ivs	→	TAd + Ivs + RAl
+त्	+		+	र	+	◌ि	→	त्रि
+
+Alternative Forms of Cluster-Initial RA. In addition to reph (rule R2) and eyelash (rule R5a), a cluster-initial RA may also take its nominal form while the following consonant takes a reduced form. This behavior is required by languages that make a morphological distinction between “reph on YA” and “RA with reduced YA”, such as Braj Bhasha. To trigger this behavior, a ZWJ is placed immediately before the virama to request a reduced form of the following consonant, while preventing the formation of reph, as shown in the third example below.
+र	+	◌्	+	य	→	र्य
+र	+	◌्	+		+	य	→	र्य
+र	+		+	◌्	+	य	→	र्य
+
+Similar, special rendering behavior of cluster-initial RA is noted in other scripts of India. See, for example, “Interaction of Repha and Ya-phalaa” in Section 12.2, Bengali (Bangla), “Reph” in Section 12.7, Telugu, and “Consonant Clusters Involving RA” in Section 12.8, Kannada.
+
+Sample Half-Forms. Table 12-4 shows examples of half-consonant forms that are commonly used with the Devanagari script. These forms are glyphs, not characters. They may be encoded explicitly using ZERO WIDTH JOINER as shown. In normal conjunct formation, they may be used spontaneously to depict a dead consonant in combination with subsequent consonant forms.
+Table 12-4. Sample Devanagari Half-Forms
+क	+	◌्	+		→	क्
+ख	+	◌्	+		→	ख्
+ग	+	◌्	+		→	ग्
+घ	+	◌्	+		→	घ्
+च	+	◌्	+		→	च्
+ज	+	◌्	+		→	ज्
+झ	+	◌्	+		→	झ्
+ञ	+	◌्	+		→	ञ्
+ण	+	◌्	+		→	ण्
+त	+	◌्	+		→	त्
+थ	+	◌्	+		→	थ्
+ध	+	◌्	+		→	ध्
+		
+न	+	◌्	+		→	न्
+प	+	◌्	+		→	प्
+फ	+	◌्	+		→	फ्
+ब	+	◌्	+		→	ब्
+भ	+	◌्	+		→	भ्
+म	+	◌्	+		→	म्
+य	+	◌्	+		→	य्
+ल	+	◌्	+		→	ल्
+व	+	◌्	+		→	व्
+श	+	◌्	+		→	श्
+ष	+	◌्	+		→	ष्
+स	+	◌्	+		→	स्
+
+Sample Ligatures. Table 12-5 shows examples of conjunct ligature forms that are commonly used with the Devanagari script. These forms are glyphs, not characters. Not every writing system that employs this script uses all of these forms; in particular, many of these forms are used only in writing Sanskrit texts. Furthermore, individual fonts may provide fewer or more ligature forms than are depicted here.
+Table 12-5. Sample Devanagari Ligatures
+क	+ 	◌्	+ 	क	→	क्क
+क	+ 	◌्	+ 	त	→	क्त
+क	+ 	◌्	+ 	र	→	क्र
+क	+ 	◌्	+ 	ष	→	क्ष
+ङ	+ 	◌्	+ 	क	→	ङ्क
+ङ	+ 	◌्	+ 	ख	→	ङ्ख
+ङ	+ 	◌्	+ 	ग	→	ङ्ग
+ङ	+ 	◌्	+ 	घ	→	ङ्घ
+ञ	+ 	◌्	+ 	ज	→	ञ्ज
+ज	+ 	◌्	+ 	ञ	→	ज्ञ
+द	+ 	◌्	+ 	घ	→	द्घ
+द	+ 	◌्	+ 	द	→	द्द
+द	+ 	◌्	+ 	ध	→	द्ध
+द	+ 	◌्	+ 	ब	→	द्ब
+द	+ 	◌्	+ 	भ	→	द्भ
+द	+ 	◌्	+ 	म	→	द्म
+द	+ 	◌्	+ 	य	→	द्य
+द	+ 	◌्	+ 	व	→	द्व
+ट	+ 	◌्	+ 	ट	→	ट्ट
+		
+ट	+ 	◌्	+ 	ठ	→	ट्ठ
+ठ	+ 	◌्	+ 	ठ	→	ठ्ठ
+ड	+ 	◌्	+ 	ग	→	ड्ग
+ड	+ 	◌्	+ 	ड	→	ड्ड
+ड	+ 	◌्	+ 	ढ	→	ड्ढ
+त	+ 	◌्	+ 	त	→	त्त
+त	+ 	◌्	+ 	र	→	त्र
+न	+ 	◌्	+ 	न	→	न्न
+फ	+ 	◌्	+ 	र	→	फ्र
+श	+ 	◌्	+ 	र	→	श्र
+ह	+ 	◌्	+ 	म	→	ह्म
+ह	+ 	◌्	+ 	य	→	ह्य
+ह	+ 	◌्	+ 	ल	→	ह्ल
+ह	+ 	◌्	+ 	व	→	ह्व
+ह	+ 	◌ृ			→	हृ
+र	+ 	◌ु			→	रु
+र	+ 	◌ू			→	रू
+स	+ 	◌्	+ 	त्र	→	स्त्र
+
+Ligature Forms for Ra + Vocalic Liquids. The phonological sequence /r vocalic_r/, expressed with the character sequence <U+0930 ra, U+0943 vocalic_r>, can graphically appear as either of two forms, as shown in the first row of Table 12-6. It may appear as the full independent vowel form of the vocalic_r, with a superscript repha form of the ra (V + RAsup): रृ. Alternatively, it may appear as the full letter form of the ra with the subscript, dependent form of the vocalic_r (RAn + Vvs): रृ. Similarly, the phonological sequences with the other vocalic sounds (rr, l, ll) have two written forms, as shown in Table 12-6.
+Table 12-6. RA + Vocalic Letter Ligature Forms
+र	+	◌ृ	→	रृ	or	रृ
+र	+	◌ॄ	→	रॄ	or	रॄ
+र	+	◌ॢ	→	रॢ	or	रॢ
+र	+	◌ॣ	→	रॣ	or	रॣ
+
+The graphical forms displayed above with the reph (RAsup) should not be represented by sequences of RA + virama + independent vowel, as such sequences violate the general encoding principles of the script. CV orthographic syllables are not represented by consonant + virama + independent vowel.
+
+The practice of writing these phonological sequences as a reph on an independent vocalic liquid letter is also observed in other Indic scripts, such as Gujarati, Oriya, Telugu, Kannada, and Bhaiksuki.
+
+Sample Half-Ligature Forms. In addition to half-form glyphs of individual consonants, half-forms are used to depict conjunct ligature forms. A sample of such forms is shown in Table 12-7. These forms are glyphs, not characters. They may be encoded explicitly using ZERO WIDTH JOINER as shown. In normal conjunct formation, they may be used spontaneously to depict a conjunct ligature in combination with subsequent consonant forms.
+Table 12-7. Sample Devanagari Half-Ligature Forms
+क	+ 	◌्	+ 	ष	+ 	◌्	+ 		→	क्ष्
+ज	+ 	◌्	+ 	ञ	+ 	◌्	+ 		→	ज्ञ्
+त	+ 	◌्	+ 	त	+ 	◌्	+ 		→	त्त्
+त	+ 	◌्	+ 	र	+ 	◌्	+ 		→	त्र्
+श	+ 	◌्	+ 	र	+ 	◌्	+ 		→	श्र्
+
+Language-Specific Allographs. In Marathi, Nepali, and some South Indian orthographies, variant glyphs are preferred for certain letters and digits. These include U+091D झ DEVANAGARI LETTER JHA, U+0932 ल DEVANAGARI LETTER LA, U+0936 श DEVANAGARI LETTER SHA, and the digits five, eight, and nine, as shown in Table 12-8. Marathi also makes use of the “eyelash” form of the letter RA, as discussed in rule R5.
+Table 12-8. Marathi and Nepali Allographs
+Code Point	Hindi	Marathi	Nepali
+U+091D DEVANAGARI LETTER JHA	झ	झ	झ
+U+0932 DEVANAGARI LETTER LA	ल	ल	ल
+U+0936 DEVANAGARI LETTER SHA	श	श	श
+U+096B DEVANAGARI DIGIT FIVE	५	५	५
+U+096E DEVANAGARI DIGIT EIGHT	८	८	८
+U+096F DEVANAGARI DIGIT NINE	९	९	९
+
+In addition, various languages written in Devanagari (or sometimes their various orthographic traditions) tend to have different preferences for formation of certain ligatures (see the text on “Sample Ligatures,” earlier in this section). For example, modern Nepali orthographies prefer a smaller number of ligatures than commonly used in Hindi or Marathi.
+
+Combining Marks. Devanagari and other Indic scripts have a number of combining marks that could be considered diacritic. One class of these marks, known as bindus, is represented by U+0901 ◌ँ DEVANAGARI SIGN CANDRABINDU and U+0902 ◌ं DEVANAGARI SIGN ANUSVARA. These marks indicate nasalization or final nasal closure of a syllable. U+093C ◌़ DEVANAGARI SIGN NUKTA is a true diacritic. It is used to extend the basic set of consonant letters by modifying them (with a subscript dot in Devanagari) to create new letters.
+
+U+0951 ◌॑ DEVANAGARI STRESS SIGN UDATTA and U+0952 ◌॒ DEVANAGARI STRESS SIGN ANUDATTA are tone marks used in the representation of Vedic text in Devanagari. These two combining marks may also occur in the representation of Vedic texts written in other scripts, including transliterations in the Latin script. They are given the Indic_Syllabic_Category value of Cantillation_Mark.
+
+U+0953 ◌॓ DEVANAGARI GRAVE ACCENT and U+0954 ◌॔ DEVANAGARI ACUTE ACCENT were originally encoded for Latin transliteration of Sanskrit text. However, such use is now discouraged, and Latin transliterations should simply use the generic combining marks, U+0300 ◌̀ COMBINING GRAVE ACCENT and U+0301 ◌́ COMBINING ACUTE ACCENT. Because U+0953 and U+0954 are not intended to be used with the Devanagari script, they have no explicit property values for Indic_Positional_Category and Indic_Syllabic_Category.
+12.1.4 Devanagari Digits, Punctuation, and Symbols
+
+Digits. Each Indic script has a distinct set of digits appropriate to that script. These digits may or may not be used in ordinary text in that script. European digits have displaced the Indic script forms in modern usage in many of the scripts. Some Indic scripts—notably Tamil—lacked a distinct digit for zero in their traditional numerical systems, but adopted a zero based on general Indian practice.
+
+Punctuation. U+0964 । DEVANAGARI DANDA is similar to a full stop. U+0965 ॥ DEVANAGARI DOUBLE DANDA marks the end of a verse in traditional texts. The term danda is from Sanskrit, and the punctuation mark is generally referred to as a viram instead in Hindi. Although the danda and double danda are encoded in the Devanagari block, the intent is that they be used as common punctuation for all the major scripts of India covered by this chapter. Danda and double danda punctuation marks are not separately encoded for some Indic scripts, such as Gujarati, Gurmukhi, and Oriya. However, analogous punctuation marks for other Brahmi-derived scripts are separately encoded, particularly for scripts used primarily outside of India.
+
+Many modern languages written in the Devanagari script intersperse punctuation derived from the Latin script. Thus U+002C COMMA and U+002E FULL STOP are freely used in writing Hindi, and the danda is usually restricted to more traditional texts. However, the danda may be preserved when such traditional texts are transliterated into the Latin script.
+
+Other Symbols. U+0970 ॰ DEVANAGARI ABBREVIATION SIGN appears after letters or combinations of letters and marks the sequence as an abbreviation. It is intended specifically for Devanagari script-based abbreviations, such as the Devanagari rupee sign. Other symbols and signs most commonly occurring in Vedic texts are encoded in the Devanagari Extended and Vedic Extensions blocks and are discussed in the text that follows.
+
+The svasti (or well-being) signs often associated with the Hindu, Buddhist, and Jain traditions are encoded in the Tibetan block. See Section 13.4, Tibetan for further information.
+12.1.5 Extensions in the Main Devanagari Block
+
+Sindhi Letters. The characters U+097B ॻ DEVANAGARI LETTER GGA, U+097C ॼ DEVANAGARI LETTER JJA, U+097E ॾ DEVANAGARI LETTER DDDA, and U+097F ॿ DEVANAGARI LETTER BBA are used to write Sindhi implosive consonants. Previous versions of the Unicode Standard recommended representing those characters as a combination of the usual consonants with nukta and anudātta, but those combinations are no longer recommended.
+
+Konkani. Konkani makes use of additional sounds that can be represented with combinations such as U+091A च DEVANAGARI LETTER CA plus U+093C ◌़ DEVANAGARI SIGN NUKTA and U+091F ट DEVANAGARI LETTER TTA plus U+0949 ◌ॉ DEVANAGARI VOWEL SIGN CANDRA O.
+
+Kashmiri Letters. There are several letters for use with Kashmiri when written in Devanagari script. Long and short versions of the independent vowel letters are encoded in the range U+0973..U+0977. The corresponding dependent vowel signs are U+093A ◌ऺ DEVANAGARI VOWEL SIGN OE, U+093B ◌ऻ DEVANAGARI VOWEL SIGN OOE, and U+094F ◌ॏ DEVANAGARI VOWEL SIGN AW. The forms of the independent vowels for Kashmiri are constructed by using the glyphs of the matras U+093B ◌ऻ DEVANAGARI VOWEL SIGN OOE, U+094F ◌ॏ DEVANAGARI VOWEL SIGN AW, U+0956 ◌ॖ DEVANAGARI VOWEL SIGN UE, and U+0957 ◌ॗ DEVANAGARI VOWEL SIGN UUE as diacritics on U+0905 अ DEVANAGARI LETTER A. However, for representation of independent vowels in Kashmiri, use the encoded, composite characters in the range U+0973..U+0977 and not the visually equivalent sequences of U+0905 अ DEVANAGARI LETTER A plus the matras. See Table 12-1. A few of the letters identified as being used for Kashmiri are also used to write the Bihari languages.
+
+Bodo, Dogri, and Maithili. The orthographies of the Bodo, Dogri, and Maithili languages of India make use of U+02BC ʼ MODIFIER LETTER APOSTROPHE, either as a tone mark or as a length mark. In Bodo and Dogri, this character functions as a tone mark, called gojau kamaa in Bodo and sur chinha in Dogri. In Dogri, the tone mark occurs after short vowels, including inherent vowels, and indicates a high-falling tone. After Dogri long vowels, a high-falling tone is written instead using U+0939 ह DEVANAGARI LETTER HA.
+
+In Maithili, U+02BC ʼ MODIFIER LETTER APOSTROPHE is used to indicate the prolongation of a short a and to indicate the truncation of words. This sign is called bikari kaamaa.
+
+Examples illustrating the use of U+02BC ʼ MODIFIER LETTER APOSTROPHE in Bodo, Dogri, and Maithili are shown in Figure 12-10. The Maithili examples show the same sentence, first in full form, and then using U+02BC to show truncation of words.
+Figure 12-10. Use of Apostrophe in Bodo, Dogri and Maithili
+Language	Examples	Meaning
+Bodo	खरʼ	head
+दखʼना	type of Bodo headdress
+Dogri	खʼल्ल	down
+तिʼलकना	to slip
+Maithili	कतए पड़ाए गेलह?	} Where did you go away?
+कतʼ पड़ाʼ गेलʼ?
+
+In both Dogri and Maithili, an avagraha sign, U+093D ऽ DEVANAGARI SIGN AVAGRAHA, is used to indicate extra-long vowels. An example of the contrastive use of this avagraha sign is shown for Dogri in Figure 12-11.
+Figure 12-11. Use of Avagraha in Dogri
+Example	Meaning
+तला	sole
+तलाऽ	pond
+
+Letters for Bihari Languages. A number of the Devanagari vowel letters have been used to write the Bihari languages Bhojpuri, Magadhi, and Maithili, as listed in Table 12-9.
+Table 12-9. Devanagari Vowels Used in Bihari Languages
+ऎ	U+090E DEVANAGARI LETTER SHORT E
+◌ॆ	U+0946 DEVANAGARI VOWEL SIGN SHORT E
+ऒ	U+0912 DEVANAGARI LETTER SHORT O
+◌ॊ	U+094A DEVANAGARI VOWEL SIGN SHORT O
+ॳ	U+0973 DEVANAGARI LETTER OE
+◌ऺ	U+093A DEVANAGARI VOWEL SIGN OE
+ॴ	U+0974 DEVANAGARI LETTER OOE
+◌ऻ	U+093B DEVANAGARI VOWEL SIGN OOE
+ॵ	U+0975 DEVANAGARI LETTER AW
+◌ॏ	U+094F DEVANAGARI VOWEL SIGN AW
+
+Letter Short a. The character U+0904 ऄ DEVANAGARI LETTER SHORT A is used to denote a short e in the Awadhi language, an Indo-Aryan language spoken in the north Indian state of Uttar Pradesh and southern Nepal. A publisher in Lucknow, Uttar Pradesh also uses it in Hindi translations and Devanagari transliterations of the Kannada, Telugu, Tamil, Malayalam and Kashmiri languages.
+
+Prishthamatra Orthography. In the historic Prishthamatra orthography, the vowel signs for e, ai, o, and au are represented using U+094E ◌ॎ DEVANAGARI VOWEL SIGN PRISHTHAMATRA E (which goes on the left side of the consonant) alone or in combination with one of U+0947 ◌े DEVANAGARI VOWEL SIGN E, U+093E ◌ा DEVANAGARI VOWEL SIGN AA or U+094B ◌ो DEVANAGARI VOWEL SIGN O. Table 12-10 shows those combinations applied to ka. In the underlying representation of text, U+094E should be first in the sequence of dependent vowel signs after the consonant, and may be followed by U+0947, U+093E or U+094B.
+Table 12-10. Prishthamatra Orthography
+	Prishthamatra Orthography	Modern Orthography
+ke	कॎ <0915 क, 094E ◌ॎ>	के <0915 क, 0947 ◌े>
+kai	कॎे <0915 क, 094E ◌ॎ, 0947 ◌े>	कै <0915 क, 0948 ◌ै>
+ko	कॎा <0915 क, 094E ◌ॎ, 093E ◌ा>	को <0915 क, 094B ◌ो>
+kau	कॎो <0915 क, 094E ◌ॎ, 094B ◌ो>	कौ <0915 क, 094C ◌ौ>
+12.1.6 Devanagari Extended: U+A8E0–U+A8FF
+
+This block of characters is used chiefly for Vedic Sanskrit, although many of the characters are generic and can be used by other Indic scripts. The block includes a set of combining digits, letters, and avagraha which is used as a system of cantillation marks in the early Vedic Sanskrit texts. The Devanagari Extended block also includes nasalization marks (candrabindu), and a number of editorial marks.
+
+The Devanagari Extended block, as well as the Vedic Extensions block and the Devanagari block, include characters that are used to indicate tone in Vedic Sanskrit. Indian linguists describe tone as a feature of vowels, shared by the consonants in the same syllable, or as a feature of syllables. In Vedic, vowels are marked for tone, as are certain non-vocalic characters that are syllabified in Vedic recitation (visarga and anusvāra); the tone marks directly follow the vowel or other character that they modify. Vowels are categorized according to tone as either udātta (high-toned or “acute”), anudātta (low-toned or “non-acute”), svarita (“modulated” or dropping from high to low tone) or ekaśruti (monotone). Some of the symbols used for marking tone indicate different tones in different traditions. Visarga may be marked for all three tones. The tone marks also can indicate other modifications of vocal text, such as vibration, lengthening a vowel, or skipping a tone in a descending scale.
+
+Cantillation marks are used to indicate length, tone, and other features in the recited text of Sāmaveda, and in the Kauthuma and Rāṇāyanīya traditions of Sāmagāna. These marks are encoded as a series of combining digits, alphabetic characters, and avagraha in the range U+A8E0..U+A8F1.
+
+Cantillation Marks for the Sāmaveda. One of the four major Vedic texts is Sāmaveda. The text is both recited (Sāmaveda-Saṁhitā) and sung (Sāmagāna), and is marked differently for the purposes of each. Cantillation marks are used to indicate length, tone, and other features in the recited text of Sāmaveda, and in the Kauthuma and Rāṇāyanīya traditions of Sāmagāna. These marks are encoded as a series of combining digits, alphabetic characters, and avagraha in the range U+A8E0..U+A8F1. The marks are rendered directly over the base letter. They are represented in text immediately after the syllable they modify.
+
+In certain cases, two marks may occur over a letter: U+A8E3 ◌꣣ COMBINING DEVANAGARI DIGIT THREE may be followed by U+A8EC ◌꣬ COMBINING DEVANAGARI LETTER KA, for example. Although no use of U+A8E8 ◌꣨ COMBINING DEVANAGARI DIGIT EIGHT has been found in the Sāmagāna, it is included to provide a complete set of 0–9 digits. The combining marks encoded for the Sāmaveda do not include characters that may appear as subscripts and superscripts in the Jaiminīya tradition of Sāmagāna, which used interlinear annotation. Interlinear annotation may be rendered using Ruby and may be represented by means of markup or other higher-level protocols.
+
+Nasalization Marks. The set of spacing marks in the range U+A8F2..U+A8F7 include the term candrabindu in their names and indicate nasalization. These marks are all aligned with the headline. Note that U+A8F2 ꣲ DEVANAGARI SIGN SPACING CANDRABINDU is lower than the U+0901 ◌ँ DEVANAGARI SIGN CANDRABINDU.
+
+Editorial Marks. A set of editorial marks is encoded in the range U+A8F8..U+A8FB for use with Devanagari. U+A8F9 ꣹ DEVANAGARI GAP FILLER signifies an intentional gap that would ordinarily be filled with text. In contrast, U+A8FB ꣻ DEVANAGARI HEADSTROKE indicates illegible gaps in the original text. The glyph for DEVANAGARI HEADSTROKE should be designed so that it does not connect to the headstroke of the letters beside it, which will make it possible to indicate the number of illegible syllables in a given space. U+A8F8 ꣸ DEVANAGARI SIGN PUSHPIKA acts as a filler in text, and is commonly flanked by double dandas. U+A8FA ꣺ DEVANAGARI CARET, a zero-width spacing character, marks the insertion point of omitted text, and is placed at the insertion point between two orthographic syllables. It can also be used to indicate word division.
+12.1.7 Devanagari Extended-A: U+11B00–U+11B5F
+
+Bhale Mīṇḍu. Characters in the range of U+11B00..U+11B4F represent auspicious signs used in benedictions of Jaina manuscripts and inscriptions in western and central India. They are functionally similar to, but distinct from siddham signs such as U+A8FC ꣼ DEVANAGARI SIGN SIDDHAM.
+
+These auspicious signs are typically represented as sequences of up to three characters: a head-mark (U+11B00 𑬀, U+11B01 𑬁), followed by an initial or bhale (U+11B02 𑬂..U+11B06 𑬆), and a terminal or mīṇḍu (U+11B09 𑬉, U+0966 ०). The sequence is usually followed by a double danda (U+0965 ॥).
+12.1.8 Vedic Extensions: U+1CD0–U+1CFF
+
+The Vedic Extensions block includes characters that are used in Vedic texts; they may be used with Devanagari, as well as many other Indic scripts. This block includes a set of characters designating tone, grouped by the various Vedic traditions in which they occur. Characters indicating tone marks directly follow the character they modify. Most of these marks indicate the tone of vowels, but three of them specifically indicate the tone of visarga.
+
+A number of marks for nasalization are also included in the block. U+1CD3 ᳓ VEDIC SIGN NIHSHVASA is a breaking mark which separates sections of Samavedic singing between which a pause is disallowed. The block also contains several Vedic signs for ardhavisarga, jihvamuliya, upadhmaniya and atikrama.
+
+Tone Marks. The Vedic tone marks are all combining marks. The tone marks are grouped together in the code charts based upon the tradition in which they appear: they are used in the four core texts of the Vedas (Sāmaveda, Yajurveda, Rigveda, and Atharvaveda) and in the prose text on Vedic ritual (Śatapathabrāhmaṇa). The character U+1CD8 ◌᳘ VEDIC TONE CANDRA BELOW is also used to identify the short vowels e and o. In this usage, the prescribed order is the Indic syllable (aksara), followed by VEDIC TONE CANDRA BELOW and the tone mark (svara). When a tone mark is placed below, it appears below the VEDIC TONE CANDRA BELOW.
+
+In addition to the marks encoded in this block, Vedic texts may use other nonspacing marks from the General Diacritics block and other blocks. For example, U+20F0 ◌⃰ COMBINING ASTERISK ABOVE would be used to represent a mark of that shape above a Vedic letter.
+
+Diacritics for the Visarga. A set of combining marks that serve as diacritics for the visarga is encoded in the range U+1CE2..U+1CE8. These marks indicate that the visarga has a particular tone. For example, the combination U+0903 ◌ः DEVANAGARI SIGN VISARGA plus U+1CE2 ◌᳢ VEDIC SIGN VISARGA SVARITA represents a svarita visarga. The upward-shaped diacritic is used for the udātta (high-toned), the downward-shaped diacritic for anudātta (low-toned), and the midline glyph indicates the svarita (modulated tone).
+
+In Vedic manuscripts the tonal mark (that is, the horizontal bar, upward curve and downward curve) appears in colored ink, while the two dots of the visarga appear in black ink. The characters for accents can be represented using separate characters, to make it easier for color information to be maintained by means of markup or other higher-level protocols.
+
+Nasalization Marks. A set of spacing marks and one combining mark, U+1CED ◌᳭ VEDIC SIGN TIRYAK, are encoded in the range U+1CE9..U+1CF1. They describe phonetic distinctions in the articulation of nasals. The gomukha characters from U+1CE9..U+1CEC may be combined with U+0902 ◌ं DEVANAGARI SIGN ANUSVARA or U+0901 ◌ँ DEVANAGARI SIGN CANDRABINDU. U+1CF1 ᳱ VEDIC SIGN ANUSVARA UBHAYATO MUKHA may indicate a visarga with a tonal mark as well as a nasal. The three characters, U+1CEE ᳮ VEDIC SIGN HEXIFORM LONG ANUSVARA, U+1CEF ᳯ VEDIC SIGN LONG ANUSVARA, and U+1CF0 ᳰ VEDIC SIGN RTHANG LONG ANUSVARA, are all synonymous and indicate a long anusvāra after a short vowel. U+1CED ◌᳭ VEDIC SIGN TIRYAK is the only combining character in this set of nasalization marks. While it appears similar to the U+094D ◌् DEVANAGARI SIGN VIRAMA, it is used to render glyph variants of nasal marks that occur in manuscripts and printed texts.
+
+Ardhavisarga. U+1CF2 ᳲ VEDIC SIGN ARDHAVISARGA is a character that marks either the jihvāmūlīya, a velar fricative occurring only before the unvoiced velar stops ka and kha, or the upadhmānīya, a bilabial fricative occurring only before the unvoiced labial stops pa and pha. Ardhavisarga is a spacing character. It is represented in text in visual order before the consonant it modifies.
