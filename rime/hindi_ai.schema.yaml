@@ -31,12 +31,13 @@ engine:
   translators:
     - punct_translator
     - script_translator
+    - "lua_translator@devanagari_phonetic_engine"
     - echo_translator
   filters:
     - uniquifier
 
 speller:
-  alphabet: zabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.~;^,'
+  alphabet: "zabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.~;^,'/"
   delimiter: " '"
   auto_select: false
   algebra:
