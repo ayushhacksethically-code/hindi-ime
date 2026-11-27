@@ -29,12 +29,20 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
-    - punct_translator
-    - script_translator
     - "lua_translator@devanagari_phonetic_engine"
+    - script_translator
+    - punct_translator
     - echo_translator
   filters:
     - uniquifier
+
+menu:
+  page_size: 5
+  select_keys: "12345"
+
+recognizer:
+  patterns:
+    punct: ""
 
 speller:
   alphabet: "zabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.~;^,'/"
@@ -65,6 +73,10 @@ key_binder:
   bindings:
     - { accept: space, send_sequence: "1 ", when: has_menu }
     - { accept: space, send: space, when: composing }
+    - { accept: period, send: period, when: has_menu }
+    - { accept: period, send: period, when: composing }
+    - { accept: semicolon, send: semicolon, when: has_menu }
+    - { accept: semicolon, send: semicolon, when: composing }
 
 translator:
   dictionary: hindi_ai

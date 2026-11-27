@@ -341,11 +341,24 @@ local function transliterate(input)
     return table.concat(res, "")
 end
 
+local function log_debug(msg)
+    local f = io.open("/tmp/rime_devanagari.log", "a")
+    if f then
+        f:write(os.date("%Y-%m-%d %H:%M:%S") .. " [devanagari] " .. tostring(msg) .. "\n")
+        f:close()
+    end
+end
+
 local function translator(input, seg)
     if not input or input == "" then return end
     local dev = transliterate(input)
-    if dev and dev ~= "" and dev ~= input then
-        yield(Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari"))
+    if dev and dev ~= "" then
+        log_debug("Input: '" .. input .. "' -> Output: '" .. dev .. "'")
+        if Candidate then
+            local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari")
+            cand.quality = 100 -- Ensure top rank
+            yield(cand)
+        end
     end
 end
 
