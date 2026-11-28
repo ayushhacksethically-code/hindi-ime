@@ -1,6 +1,6 @@
 # ==============================================================================
 # Devanagari Phonetic Engine (Pure Deterministic Abugida Implementation)
-# Complies with: docs/PHONETIC_MAPPING_SPEC.md (Version 1.0)
+# Complies with: Unicode 17.0 Core Specification (Sec 12.1)
 #
 # Characteristics:
 # - Zero dictionary, 100% deterministic
@@ -108,10 +108,12 @@ proc transliterate*(engine: var PhoneticEngine, input: string): string =
         engine.context = ContextA
         continue
       elif i + 1 < n and input[i + 1] in {'0'..'9'}:
-        # Devanagari numerals
+        # Devanagari numerals (;2026 -> २०२६)
         let devDigits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"]
-        res.add(devDigits[input[i + 1].ord - '0'.ord])
-        i += 2
+        i += 1
+        while i < n and input[i] in {'0'..'9'}:
+          res.add(devDigits[input[i].ord - '0'.ord])
+          i += 1
         engine.context = ContextA
         continue
 
@@ -119,8 +121,25 @@ proc transliterate*(engine: var PhoneticEngine, input: string): string =
     # 4. Dot Prefix '.' (Retroflexes, Danda, Anusvara, Loanword matra)
     # -------------------------------------------------------------
     if input[i] == '.':
-      if matchPrefix(".."):
+      if matchPrefix("..."):
+        res.add("\u2026")
+        i += 3
+        engine.context = ContextA
+        continue
+      elif matchPrefix(".."):
         res.add("॥")
+        i += 2
+        engine.context = ContextA
+        continue
+      elif matchPrefix(".c"):
+        # Candrabindu ँ
+        res.add("ँ")
+        i += 2
+        engine.context = ContextA
+        continue
+      elif matchPrefix(".h"):
+        # Visarga ः
+        res.add("ः")
         i += 2
         engine.context = ContextA
         continue

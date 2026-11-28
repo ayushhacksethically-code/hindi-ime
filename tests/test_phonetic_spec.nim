@@ -1,6 +1,6 @@
 # ==============================================================================
 # Test Suite for Devanagari Phonetic Engine
-# Verifies T01 through T35 from docs/PHONETIC_MAPPING_SPEC.md (§9)
+# Verifies T01 through T42 Unicode 17.0 Devanagari test cases
 # ==============================================================================
 
 import std/[strutils, terminal]

@@ -67,6 +67,29 @@ else
   curl -fsSL "${RAW_BASE}/rime/hindi_ai.schema.yaml" -o "$TARGET_SCHEMA"
 fi
 
+# Install custom patches and Lua processors
+if [ -f "rime/hindi_ai.custom.yaml" ]; then
+  echo "📥 Installing custom configuration patch..."
+  cp "rime/hindi_ai.custom.yaml" "$RIME_DIR/hindi_ai.custom.yaml"
+fi
+
+if [ -f "rime/rime.lua" ]; then
+  echo "📥 Installing rime.lua..."
+  cp "rime/rime.lua" "$RIME_DIR/rime.lua"
+else
+  curl -fsSL "${RAW_BASE}/rime/rime.lua" -o "$RIME_DIR/rime.lua" 2>/dev/null || true
+fi
+
+mkdir -p "$RIME_DIR/lua"
+if [ -d "rime/lua" ]; then
+  echo "📥 Installing Lua extensions..."
+  cp -r rime/lua/* "$RIME_DIR/lua/"
+else
+  curl -fsSL "${RAW_BASE}/rime/lua/devanagari_phonetic_engine.lua" -o "$RIME_DIR/lua/devanagari_phonetic_engine.lua" 2>/dev/null || true
+  curl -fsSL "${RAW_BASE}/rime/lua/space_commit.lua" -o "$RIME_DIR/lua/space_commit.lua" 2>/dev/null || true
+  curl -fsSL "${RAW_BASE}/rime/lua/smart_undo.lua" -o "$RIME_DIR/lua/smart_undo.lua" 2>/dev/null || true
+fi
+
 # 3. Generate or install dictionary
 echo "📖 Setting up dictionary..."
 TMP_BIN=$(mktemp /tmp/compile_rime_hindi.XXXXXX)

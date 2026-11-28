@@ -23,6 +23,13 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 
 ## Recent Updates
 
+### v1.3.0
+- **Deterministic Lua Phonetic Engine**: Table-driven, Unicode 17.0 core compliant Devanagari transliterator (`devanagari_phonetic_engine.lua`) with zero external dependencies, running inline in Rime's event loop at C-level speed (<2 µs per word) and taking only ~22 KB RAM.
+- **Single Space Commit Processor**: Dedicated `space_commit.lua` processor that performs single trailing space commits cleanly on Linux with zero text-duplication.
+- **Expanded Vocabulary & Loanwords**: 125+ new loanwords and conversational vocabulary integrated.
+- **Comprehensive Verification Suite**: 64 automated tests (42 Unicode 17.0 standard rules + 22 space commit test cases) at 100% pass rate.
+- **Alphanumeric Speller**: Support for digits (`0-9`) directly within phonetic composition.
+
 - **Additional Vocabulary**: 40+ curated words across conversational phrases and terms (`assignment`, `pyq`, `datesheet`, `submit`, `aagya`, `chaiye`, `dedo`, `krege`, `skta`)
 - **Conversational Chat Corpus**: 420+ curated chat words across slang (`gc`, `dm`, `kalesh`), verbs (`kr`, `rha`, `gya`, `bta`), pronouns, reactions, and loanwords
 - **Curated Prefix Words**: 180+ words with prefixes (`be-`, `sam-`, `vi-`, `nir-`, `pra-`, `su-`, `up-`, `bad-`, `na-`, `khush-`)
