@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-1. **Nim**: Install Nim compiler (version 2.0+ recommended):
+1. **Nim**: (Optional, only needed if compiling dictionary from source):
    ```bash
    curl https://nim-lang.org/choosenim/init.sh -sSf | sh
    ```
@@ -37,10 +37,12 @@ Run the provided installation script:
    ```bash
    ./src/compile_rime_hindi
    ```
-3. Copy schema and dictionary to Fcitx5-Rime directory:
+3. Copy schema, dictionary, and Lua extensions to Fcitx5-Rime directory:
    ```bash
-   mkdir -p ~/.local/share/fcitx5/rime
+   mkdir -p ~/.local/share/fcitx5/rime/lua
    cp rime/*.yaml ~/.local/share/fcitx5/rime/
+   cp rime/rime.lua ~/.local/share/fcitx5/rime/
+   cp -r rime/lua/* ~/.local/share/fcitx5/rime/lua/
    ```
 4. Restart Fcitx5:
    ```bash

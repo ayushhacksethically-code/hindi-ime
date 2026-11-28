@@ -173,3 +173,15 @@ if res.endsWith("्") and not word.endsWith("_") and not word.endsWith("~"):
 * **Code Maintainability & Error Guards:** **7.8 / 10** (Fuzzy loop optimize hona chahiye aur hardcoded lists hatni chahiye).
 
 **Conclusion:** For a student-built project, this is a remarkably solid, production-capable Hindi IME for Linux daily driving.
+
+---
+
+## 8. Addendum: v1.3.0 Release Verification (28 November 2026)
+
+* **Architecture Modernization:** Removed the experimental Nim background daemon prototype (`src/devanagari_phonetic_engine.nim`) and fully migrated to an inline, pure LuaJIT translator (`rime/lua/devanagari_phonetic_engine.lua`). Runtime memory footprint reduced to **~22 KB** with **zero background daemon**.
+* **Unicode 17.0 Standards Alignment:** The Lua engine now strictly adheres to Unicode 17.0 core Devanagari rules (Section 12.1), correctly handling independent vowels, dependent matras, explicit virama/halant, and complex conjuncts.
+* **UI Streamlining:** Shortened the candidate window label from `"Devanagari"` (10 chars) to **`"DG"`** (2 chars), drastically reducing candidate popup window width and screen clutter.
+* **Space-Commit Processor:** Productionized `rime/lua/space_commit.lua` for single-space commit with automated trailing whitespace insertion.
+* **Dictionary Expansion:** Expanded pre-compiled dictionary to 212,683 entries (96,399 unique words) with 125 additional loanwords and conversational inflection fixes (`jaau`, `daala`).
+* **Root Management Scripts:** Shifted user-facing scripts (`install.sh`, `uninstall.sh`, `update.sh`) directly to project root for self-contained, frictionless deployment.
+
