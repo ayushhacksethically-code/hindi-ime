@@ -1,6 +1,6 @@
 -- rime.lua
 -- Entry point for Rime Lua extensions
--- Exposes smart_undo processor to hindi_ai schema
+-- Exposes space_commit processor and devanagari_phonetic_engine translator
 
 -- Ensure Lua module search path includes both root and lua/ subfolder
 local rime_user_dir = (rime_api and rime_api.get_user_data_dir and rime_api.get_user_data_dir()) or ""
@@ -9,14 +9,14 @@ if rime_user_dir ~= "" then
 end
 package.path = package.path .. ";./lua/?.lua;./?.lua"
 
-local ok, mod = pcall(require, "smart_undo")
+-- Expose space_commit processor (Single Space Commit + Trailing Space)
+local ok, mod = pcall(require, "space_commit")
+if not ok then
+    ok, mod = pcall(require, "lua.space_commit")
+end
 if ok then
-    smart_undo = mod
-else
-    local ok2, mod2 = pcall(require, "lua.smart_undo")
-    if ok2 then
-        smart_undo = mod2
-    end
+    space_commit = mod
+    smart_undo = mod -- backwards compatibility alias
 end
 
 -- Expose Devanagari Phonetic Engine (Pure Deterministic Abugida translator)

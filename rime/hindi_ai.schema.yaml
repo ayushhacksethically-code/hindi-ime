@@ -16,6 +16,7 @@ engine:
   processors:
     - ascii_composer
     - recognizer
+    - "lua_processor@space_commit"
     - key_binder
     - speller
     - punctuator
@@ -45,7 +46,7 @@ recognizer:
     punct: ""
 
 speller:
-  alphabet: "zabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.~;^,'/"
+  alphabet: "zabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_.~;^,'/0123456789"
   delimiter: " '"
   auto_select: false
   algebra:
@@ -71,7 +72,6 @@ punctuator:
 
 key_binder:
   bindings:
-    - { accept: space, send_sequence: "1 ", when: has_menu }
     - { accept: space, send: space, when: composing }
     - { accept: period, send: period, when: has_menu }
     - { accept: period, send: period, when: composing }

@@ -1,360 +1,201 @@
 -- ==============================================================================
--- Devanagari Phonetic Engine (Rime Lua Translator)
--- Complies with: docs/PHONETIC_MAPPING_SPEC.md (Version 1.0)
+-- Devanagari Phonetic Engine (Rime Lua Translator)  --  spec version 1.0
 --
--- Pure Deterministic Abugida Rule Engine for Fcitx5-Rime
--- Runs inside Rime's event loop at C-level speed (<0.1ms)
+-- Table-driven, longest-match transliterator. Same public interface as before:
+--   require("devanagari_phonetic_engine").transliterate(input) -> text, unmapped
+--   require("devanagari_phonetic_engine").translator(input, seg)  (Rime)
+--
+-- Works on Lua 5.1 / LuaJIT / 5.3 / 5.4 (no utf8 library, no bit operators).
 -- ==============================================================================
 
+local DEBUG = false  -- set true to log every conversion to /tmp
+
+-- Encode a BMP code point (U+0800..U+FFFF) as UTF-8 without the utf8 library.
+local function cp(n)
+    return string.char(224 + math.floor(n / 4096),
+                       128 + math.floor(n / 64) % 64,
+                       128 + n % 64)
+end
+
+local VIRAMA   = cp(0x094D)
+local NUKTA    = cp(0x093C)
+local ZWNJ     = cp(0x200C)
+local ZWJ      = cp(0x200D)
+local ELLIPSIS = cp(0x2026)
+
+-- ---------------------------------------------------------------------------
+-- Consonant tokens (key = QWERTY input). nukta=true means the output already
+-- carries U+093C, so a following "/" is not consumed.
+-- ---------------------------------------------------------------------------
+local function C(t) return { t = t } end
+local function N(base) return { t = base .. NUKTA, nukta = true } end
+local function J(a, b) return { t = a .. VIRAMA .. b } end
+
+local CONS = {
+    -- क-वर्ग
+    k = C("क"), kh = C("ख"), g = C("ग"), gh = C("घ"), [";ng"] = C("ङ"),
+    -- च-वर्ग
+    ch = C("च"), chh = C("छ"), j = C("ज"), jh = C("झ"), [";ny"] = C("ञ"),
+    -- ट-वर्ग (retroflex, dot prefix)
+    [".t"] = C("ट"), [".th"] = C("ठ"), [".d"] = C("ड"), [".dh"] = C("ढ"), [".n"] = C("ण"),
+    -- त-वर्ग
+    t = C("त"), th = C("थ"), d = C("द"), dh = C("ध"), n = C("न"),
+    -- प-वर्ग
+    p = C("प"), ph = C("फ"), b = C("ब"), bh = C("भ"), m = C("म"),
+    -- अंतःस्थ
+    y = C("य"), r = C("र"), l = C("ल"), v = C("व"), w = C("व"),
+    -- ऊष्म
+    sh = C("श"), [".s"] = C("ष"), s = C("स"), h = C("ह"),
+    -- optional
+    [".l"] = C("ळ"),
+    -- nukta shortcuts (general form is <consonant>/ )
+    q = N("क"), z = N("ज"), f = N("फ"), [".rr"] = C("ऱ"), [".r"] = N("ड"), [".rh"] = N("ढ"),
+    -- the only two conjunct exceptions
+    ksh = J("क", "ष"), jny = J("ज", "ञ"),
+}
+
+-- ---------------------------------------------------------------------------
+-- Vowel tokens: ind = independent form, mat = dependent sign (nil for inherent a)
+-- ---------------------------------------------------------------------------
+local VOW = {
+    a = { ind = "अ" },
+    aa = { ind = "आ", mat = "ा" },
+    i = { ind = "इ", mat = "ि" },
+    ii = { ind = "ई", mat = "ी" }, ee = { ind = "ई", mat = "ी" },
+    u = { ind = "उ", mat = "ु" },
+    uu = { ind = "ऊ", mat = "ू" }, oo = { ind = "ऊ", mat = "ू" },
+    rri = { ind = "ऋ", mat = "ृ" },
+    e = { ind = "ए", mat = "े" },
+    ai = { ind = "ऐ", mat = "ै" },
+    o = { ind = "ओ", mat = "ो" },
+    au = { ind = "औ", mat = "ौ" },
+    [".o"] = { ind = "ऑ", mat = "ॉ" },
+}
+
+-- ---------------------------------------------------------------------------
+-- context: 0 = Context A (independent vowels), 1 = Context B (open consonant)
+-- Returns: output string, unmapped (true if an unescaped ASCII letter passed through)
+-- ---------------------------------------------------------------------------
 local function transliterate(input)
-    if not input or input == "" then return "" end
+    if not input or input == "" then return "", false end
 
-    local res = {}
-    local i = 1
-    local n = #input
-
-    -- ContextMode: 0 = ContextA (Independent/Closed), 1 = ContextB (Open Consonant)
+    local res, i, n = {}, 1, #input
     local context = 0
+    local unmapped = false
 
-    local function matchPrefix(prefix)
-        local len = #prefix
-        if i + len - 1 <= n and input:sub(i, i + len - 1) == prefix then
-            return true
-        end
-        return false
-    end
+    local function push(s) res[#res + 1] = s end
+    local function starts(p) return input:sub(i, i + #p - 1) == p end
 
     while i <= n do
         local c = input:sub(i, i)
 
-        -- 1. Escape Prefix '\'
-        if c == "\\" then
-            if i + 1 <= n then
-                table.insert(res, input:sub(i + 1, i + 1))
-                i = i + 2
-            else
+        if c == "\\" then                       -- escape: next key literally
+            if i < n then push(input:sub(i + 1, i + 1)) end
+            i = i + 2
+            context = 0
+
+        elseif c == "'" then                    -- separator: prints nothing
+            i = i + 1
+
+        elseif starts(";om") then push("ॐ"); i = i + 3; context = 0
+        elseif starts(";m") then push("ँ"); i = i + 2; context = 0
+        elseif starts(";j") then push(ZWJ); i = i + 2; context = 0
+        elseif starts(";n") then push(ZWNJ); i = i + 2; context = 0
+        elseif starts(";h") then push("ः"); i = i + 2; context = 0
+        elseif c == ";" and i < n and input:sub(i + 1, i + 1):match("[kp]") then
+            push("ः"); i = i + 1; context = 0
+        elseif starts(";a") then push("ऽ"); i = i + 2; context = 0
+        elseif c == ";" and input:sub(i + 1, i + 1):match("%d") then
+            -- optional: ';' + digits -> Devanagari digits, e.g. ;2026 -> २०२६
+            i = i + 1
+            while i <= n and input:sub(i, i):match("%d") do
+                push(cp(0x0966 + tonumber(input:sub(i, i))))
                 i = i + 1
             end
             context = 0
+        elseif starts("...") then push(ELLIPSIS); i = i + 3; context = 0
+        elseif starts("..") then push("॥"); i = i + 2; context = 0
+        elseif starts(".h") then push("ः"); i = i + 2; context = 0
+        elseif starts(".c") then push("ँ"); i = i + 2; context = 0
+        elseif starts(".m") then push("ं"); i = i + 2; context = 0
 
-        -- 2. Separator '\''
-        elseif c == "'" then
-            i = i + 1
-
-        -- 3. Semicolon Prefix ';'
-        elseif c == ";" then
-            if matchPrefix(";om") then
-                table.insert(res, "ॐ")
-                i = i + 3
-                context = 0
-            elseif matchPrefix(";ng") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ङ")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(";ny") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ञ")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(";m") then
-                table.insert(res, "ँ")
-                i = i + 2
-                context = 0
-            elseif matchPrefix(";h") or (i + 1 <= n and (input:sub(i + 1, i + 1) == "k" or input:sub(i + 1, i + 1) == "p")) then
-                table.insert(res, "ः")
-                if matchPrefix(";h") then i = i + 2 else i = i + 1 end
-                context = 0
-            elseif matchPrefix(";a") then
-                table.insert(res, "ऽ")
-                i = i + 2
-                context = 0
-            elseif matchPrefix(";j") then
-                table.insert(res, "\226\128\141") -- U+200D ZWJ
-                i = i + 2
-                context = 0
-            elseif matchPrefix(";n") then
-                table.insert(res, "\226\128\140") -- U+200C ZWNJ
-                i = i + 2
-                context = 0
-            elseif i + 1 <= n and input:sub(i + 1, i + 1):match("%d") then
-                local devDigits = {"०", "१", "२", "३", "४", "५", "६", "७", "८", "९"}
-                local digitVal = tonumber(input:sub(i + 1, i + 1))
-                table.insert(res, devDigits[digitVal + 1])
-                i = i + 2
-                context = 0
-            else
-                table.insert(res, ";")
-                i = i + 1
-                context = 0
-            end
-
-        -- 4. Dot Prefix '.'
-        elseif c == "." then
-            if matchPrefix("..") then
-                table.insert(res, "॥")
-                i = i + 2
-                context = 0
-            elseif matchPrefix(".o") then
-                if context == 1 then
-                    table.insert(res, "ॉ")
-                else
-                    table.insert(res, "ऑ")
-                end
-                i = i + 2
-                context = 0
-            elseif matchPrefix(".th") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ठ")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(".dh/") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ढ़")
-                i = i + 4
-                context = 1
-            elseif matchPrefix(".dh") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ढ")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(".d/") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ड़")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(".d") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ड")
-                i = i + 2
-                context = 1
-            elseif matchPrefix(".rr") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ऱ")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(".rh") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ढ़")
-                i = i + 3
-                context = 1
-            elseif matchPrefix(".r") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ड़")
-                i = i + 2
-                context = 1
-            elseif matchPrefix(".t") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ट")
-                i = i + 2
-                context = 1
-            elseif matchPrefix(".s") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ष")
-                i = i + 2
-                context = 1
-            elseif matchPrefix(".n") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ण")
-                i = i + 2
-                context = 1
-            elseif matchPrefix(".m") then
-                table.insert(res, "ं")
-                i = i + 2
-                context = 0
-            elseif matchPrefix(".l") then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, "ळ")
-                i = i + 2
-                context = 1
-            else
-                table.insert(res, "।")
-                i = i + 1
-                context = 0
-            end
-
-        -- 5. Explicit Halant 'x'
-        elseif c == "x" then
-            table.insert(res, "्")
-            i = i + 1
-            context = 0
-
-        -- 6. Dedicated Ligatures
-        elseif matchPrefix("ksh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "क्ष")
-            i = i + 3
-            context = 1
-        elseif matchPrefix("jny") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "ज्ञ")
-            i = i + 3
-            context = 1
-        elseif matchPrefix("shr") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "श्र")
-            i = i + 3
-            context = 1
-        elseif matchPrefix("tr") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "त्र")
-            i = i + 2
-            context = 1
-
-        -- 7. Nukta Consonants
-        elseif matchPrefix("kh/") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "ख़")
-            i = i + 3
-            context = 1
-        elseif matchPrefix("g/") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "ग़")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("k/") or c == "q" then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "क़")
-            i = i + (c == "q" and 1 or 2)
-            context = 1
-        elseif matchPrefix("j/") or c == "z" then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "ज़")
-            i = i + (c == "z" and 1 or 2)
-            context = 1
-        elseif matchPrefix("ph/") or c == "f" then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "फ़")
-            i = i + (c == "f" and 1 or 3)
-            context = 1
-
-        -- 8. Multi-char Consonants
-        elseif matchPrefix("chh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "छ")
-            i = i + 3
-            context = 1
-        elseif matchPrefix("ch") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "च")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("kh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "ख")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("gh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "घ")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("jh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "झ")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("th") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "थ")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("dh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "ध")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("ph") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "फ")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("bh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "भ")
-            i = i + 2
-            context = 1
-        elseif matchPrefix("sh") then
-            if context == 1 then table.insert(res, "्") end
-            table.insert(res, "श")
-            i = i + 2
-            context = 1
-
-        -- 9. Vowels
-        elseif matchPrefix("rri") then
-            table.insert(res, context == 1 and "ृ" or "ऋ")
-            i = i + 3
-            context = 0
-        elseif matchPrefix("aa") then
-            table.insert(res, context == 1 and "ा" or "आ")
-            i = i + 2
-            context = 0
-        elseif matchPrefix("ii") or matchPrefix("ee") then
-            table.insert(res, context == 1 and "ी" or "ई")
-            i = i + 2
-            context = 0
-        elseif matchPrefix("uu") or matchPrefix("oo") then
-            table.insert(res, context == 1 and "ू" or "ऊ")
-            i = i + 2
-            context = 0
-        elseif matchPrefix("ai") then
-            table.insert(res, context == 1 and "ै" or "ऐ")
-            i = i + 2
-            context = 0
-        elseif matchPrefix("au") then
-            table.insert(res, context == 1 and "ौ" or "औ")
-            i = i + 2
-            context = 0
-        elseif c == "a" then
-            if context == 1 then
-                context = 0
-            else
-                table.insert(res, "अ")
-                context = 0
-            end
-            i = i + 1
-        elseif c == "i" then
-            table.insert(res, context == 1 and "ि" or "इ")
-            i = i + 1
-            context = 0
-        elseif c == "u" then
-            table.insert(res, context == 1 and "ु" or "उ")
-            i = i + 1
-            context = 0
-        elseif c == "e" then
-            table.insert(res, context == 1 and "े" or "ए")
-            i = i + 1
-            context = 0
-        elseif c == "o" then
-            table.insert(res, context == 1 and "ो" or "ओ")
-            i = i + 1
-            context = 0
-
-        -- 10. Single Consonants
         else
-            local singleCons = {
-                k="क", g="ग", j="ज", t="त", d="द", n="न",
-                p="प", b="ब", m="म", y="य", r="र", l="ल",
-                v="व", w="व", s="स", h="ह"
-            }
-            local mapped = singleCons[c]
-            if mapped then
-                if context == 1 then table.insert(res, "्") end
-                table.insert(res, mapped)
-                i = i + 1
-                context = 1
-            else
-                table.insert(res, c)
-                i = i + 1
-                context = 0
+            local matched = false
+            for len = 4, 1, -1 do
+                local tok = input:sub(i, i + len - 1)
+                if #tok == len then
+                    local v = VOW[tok]
+                    local k = CONS[tok]
+                    if v then
+                        i = i + len
+                        if context == 1 then
+                            if v.mat then push(v.mat) end   -- inherent a prints nothing
+                        else
+                            push(v.ind)
+                        end
+                        context = 0
+                        matched = true
+                        break
+                    elseif k then
+                        i = i + len
+                        if context == 1 then push(VIRAMA) end
+                        push(k.t)
+                        if not k.nukta and input:sub(i, i) == "/" then
+                            push(NUKTA)                      -- general nukta key
+                            i = i + 1
+                        end
+                        context = 1
+                        matched = true
+                        break
+                    end
+                end
+            end
+
+            if not matched then
+                if c == "x" then                -- halant only after a consonant
+                    if context == 1 then
+                        push(VIRAMA)
+                        i = i + 1
+                        if input:sub(i, i) == "x" then   -- xx = halant + ZWNJ
+                            push(ZWNJ)
+                            i = i + 1
+                        end
+                    else
+                        push("x")
+                        unmapped = true
+                        i = i + 1
+                    end
+                    context = 0
+                elseif c == "." then            -- danda, or decimal point between digits
+                    local prev = input:sub(i - 1, i - 1)
+                    local nxt = input:sub(i + 1, i + 1)
+                    if i > 1 and prev:match("%d") and nxt:match("%d") then
+                        push(".")
+                    else
+                        push("।")
+                    end
+                    i = i + 1
+                    context = 0
+                elseif c == ";" then            -- lone semicolon prefix: wait for next key, don't yield candidate
+                    push(";")
+                    unmapped = true
+                    i = i + 1
+                    context = 0
+                else                            -- anything else passes through
+                    push(c)
+                    if c:match("%a") then unmapped = true end
+                    i = i + 1
+                    context = 0
+                end
             end
         end
     end
 
-    return table.concat(res, "")
+    return table.concat(res, ""), unmapped
 end
 
 local function log_debug(msg)
+    if not DEBUG then return end
     local f = io.open("/tmp/rime_devanagari.log", "a")
     if f then
         f:write(os.date("%Y-%m-%d %H:%M:%S") .. " [devanagari] " .. tostring(msg) .. "\n")
@@ -364,23 +205,19 @@ end
 
 local function translator(input, seg)
     if not input or input == "" then return end
-    local dev = transliterate(input)
-    if dev and dev ~= "" then
-        log_debug("Input: '" .. input .. "' -> Output: '" .. dev .. "'")
-        if Candidate then
-            -- If dev contains unmapped ASCII letters (e.g. untransliterated 'c' in 'doctor'),
-            -- do not yield it as top rank so dictionary loanwords can take precedence.
-            local has_ascii = dev:match("[a-zA-Z]") ~= nil
-            if not has_ascii then
-                local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari")
-                cand.quality = 100 -- Ensure top rank for valid Devanagari
-                yield(cand)
-            end
-        end
+    local dev, unmapped = transliterate(input)
+    -- An unescaped ASCII letter (e.g. lone 'c') means the input is not pure
+    -- Devanagari; stay silent so dictionary candidates can take over.
+    if dev == "" or unmapped then return end
+    log_debug("Input: '" .. input .. "' -> Output: '" .. dev .. "'")
+    if Candidate then
+        local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari")
+        cand.quality = 100
+        yield(cand)
     end
 end
 
 return {
     transliterate = transliterate,
-    translator = translator
+    translator = translator,
 }
