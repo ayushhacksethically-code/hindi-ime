@@ -24,7 +24,7 @@
 
 Run the provided installation script:
 ```bash
-./scripts/install.sh
+./install.sh
 ```
 
 ## Manual Installation

@@ -100,7 +100,7 @@ Then, select **Rime** in Fcitx5 and press F4 to select the **hindi_ai** schema.
 ```bash
 git clone https://github.com/ayushhacksethically-code/hindi-ime
 cd hindi-ime
-./scripts/install.sh
+./install.sh
 ```
 
 ### Manual Build
@@ -118,13 +118,13 @@ Then select **hindi_ai** in Fcitx5.
 
 If you installed via the one-line script, just run the same command again:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ayushhacksethically-code/hindi-ime/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ayushhacksethically-code/hindi-ime/main/install.sh | bash
 ```
 
 If you cloned the repository, just run:
 ```bash
 cd hindi-ime
-./scripts/update.sh
+./update.sh
 ```
 
 Both methods will update the dictionary and schema while preserving your Rime user learning data (`hindi_ai.userdb`).
