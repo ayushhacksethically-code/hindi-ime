@@ -2,7 +2,7 @@
 
 A fast, offline-first Hinglish → Devanagari transliteration system for Linux, built on Fcitx5 + Rime + Pure Lua.
 
-<!-- ![Hindi IME Live Demo](docs/demo.gif) -->
+![Hindi IME Live Demo](docs/demo.gif)
 
 ## Why This Exists
 
