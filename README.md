@@ -44,7 +44,6 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 
 ## Project Stats
 
-[![KWoC 2024-25](https://img.shields.io/badge/KWoC-2024--25-0052cc?style=flat-square&logo=git)](https://kwoc.kossiitkgp.org)
 ![Started](https://img.shields.io/github/created-at/ayushhacksethically-code/hindi-ime?style=flat-square&label=Project%20Started&color=blue)
 ![Latest Release](https://img.shields.io/github/v/release/ayushhacksethically-code/hindi-ime?style=flat-square&label=Latest%20Release&color=green)
 ![Commits](https://img.shields.io/github/commit-activity/t/ayushhacksethically-code/hindi-ime?style=flat-square&label=Commits)
@@ -265,14 +264,14 @@ hindi-ime/
 └── docs/               Media & demo assets
 ```
 
-## Kharagpur Winter of Code (KWoC 2024-25)
+## Good First Issues & Community Tasks
 
-We are officially participating in **KWoC 2024-25** organized by KOSS, IIT Kharagpur! Student contributors are welcome to explore and pick up curated issues:
+Contributors are welcome to explore and pick up curated issues:
 
-- [Issue #6: Curate and Integrate 100+ High-Frequency Hinglish Chat Slang & Conversational Verbs](https://github.com/ayushhacksethically-code/hindi-ime/issues/6) (`kwoc`, `difficulty: medium`)
-- [Issue #7: Build Comprehensive Automated Accuracy Benchmark Suite (200+ Real Sentences)](https://github.com/ayushhacksethically-code/hindi-ime/issues/7) (`kwoc`, `difficulty: hard`, `testing`)
-- [Issue #8: Create Arch Linux (AUR) PKGBUILD and Debian (.deb) Packaging Automation](https://github.com/ayushhacksethically-code/hindi-ime/issues/8) (`kwoc`, `difficulty: hard`)
-- [Issue #9: Ambiguity Resolution & Context-Aware Disambiguation for Colliding Phonetic Keys](https://github.com/ayushhacksethically-code/hindi-ime/issues/9) (`kwoc`, `difficulty: hard`)
+- [Issue #6: Curate and Integrate 100+ High-Frequency Hinglish Chat Slang & Conversational Verbs](https://github.com/ayushhacksethically-code/hindi-ime/issues/6) (`good first issue`, `difficulty: medium`)
+- [Issue #7: Build Comprehensive Automated Accuracy Benchmark Suite (200+ Real Sentences)](https://github.com/ayushhacksethically-code/hindi-ime/issues/7) (`testing`, `difficulty: hard`)
+- [Issue #8: Create Arch Linux (AUR) PKGBUILD and Debian (.deb) Packaging Automation](https://github.com/ayushhacksethically-code/hindi-ime/issues/8) (`packaging`, `difficulty: hard`)
+- [Issue #9: Ambiguity Resolution & Context-Aware Disambiguation for Colliding Phonetic Keys](https://github.com/ayushhacksethically-code/hindi-ime/issues/9) (`algorithm`, `difficulty: hard`)
 
 Please review our [CONTRIBUTING.md](CONTRIBUTING.md) guidelines before submitting PRs.
 
