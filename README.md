@@ -1,6 +1,6 @@
 # Hindi IME — Hinglish to Devanagari
 
-A fast, offline-first Hinglish → Devanagari transliteration system for Linux, built on Nim + Fcitx5 + Rime.
+A fast, offline-first Hinglish → Devanagari transliteration system for Linux, built on Fcitx5 + Rime + Pure Lua.
 
 ![Hindi IME Live Demo](docs/demo.gif)
 
@@ -12,9 +12,9 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 
 - ✅ **Natural Hinglish input** — not formal transliteration
 - ✅ **Offline-first** — works without internet
-- ✅ **No background daemon** — rule engine runs inline. Dictionary lookup is near-instant.
+- ✅ **No background daemon** — table-driven Lua engine runs inline inside Rime's event loop (<2 µs per word). Dictionary lookup is near-instant.
 - ✅ **Hybrid intelligence** — rules → dict → fuzzy → API
-- ✅ **211,790 entries** (96,185 unique words, 192,771 Roman phonetic keys)
+- ✅ **212,683 entries** (96,399 unique words, 193,383 Roman phonetic keys)
 - ✅ **2,700+ curated Hinglish words**
 - ✅ **Hindi WordNet** (40k+ entries)
 - ✅ **Architecture is language-agnostic** — Currently ships Hindi only.
@@ -34,7 +34,7 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 - **Conversational Chat Corpus**: 420+ curated chat words across slang (`gc`, `dm`, `kalesh`), verbs (`kr`, `rha`, `gya`, `bta`), pronouns, reactions, and loanwords
 - **Curated Prefix Words**: 180+ words with prefixes (`be-`, `sam-`, `vi-`, `nir-`, `pra-`, `su-`, `up-`, `bad-`, `na-`, `khush-`)
 - **Trailing Halant Cleanup**: Rule engine automatically trims dangling halant (`्`) for consonant-ending words
-- **211,790 entries** (96,185 unique words)
+- **212,683 entries** (96,399 unique words)
 - WhatsApp conversation words (200+)
 - Ordinal numbers 1-100
 - Question words (koun, kaha, kaise)
@@ -50,10 +50,10 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 ![Commits](https://img.shields.io/github/commit-activity/t/ayushhacksethically-code/hindi-ime?style=flat-square&label=Commits)
 ![Stars](https://img.shields.io/github/stars/ayushhacksethically-code/hindi-ime?style=flat-square&label=Stars)
 
-- **Latest Release**: `v1.2.0`
-- **Dictionary entries**: 212,168
-- **Unique words**: 96,185 (192,771 Roman transliteration keys)
-- **Dictionary file**: 7.6 MB
+- **Latest Release**: `v1.3.0`
+- **Dictionary entries**: 212,683
+- **Unique words**: 96,399 (193,383 Roman transliteration keys)
+- **Dictionary file**: 7.4 MB
 - **Source code (tracked)**: ~8.4 MB
 - **Full clone (with history)**: ~41 MB
 
@@ -131,7 +131,7 @@ Both methods will update the dictionary and schema while preserving your Rime us
 
 ### Dictionary Coverage
 
-The repository includes a pre-generated Rime dictionary (`rime/hindi_ai.dict.yaml`, 7.3 MB) covering 211,790 entries (96,185 unique words) derived from Hindi WordNet (IIT Bombay, GPL) plus curated Hinglish vocabulary.
+The repository includes a pre-generated Rime dictionary (`rime/hindi_ai.dict.yaml`, 7.4 MB) covering 212,683 entries (96,399 unique words) derived from Hindi WordNet (IIT Bombay, GPL) plus curated Hinglish vocabulary.
 
 For **regenerating** from source, place `wordnet_hindi_dict.bin` (6 MB) in `~/.local/share/hindi-ime/` and run:
 
@@ -200,19 +200,15 @@ Type: Informal
 ## Architecture
 
 ```
-Input (Hinglish)
+Input (Hinglish / QWERTY)
     ↓
-Rule Engine
+Lua Space-Commit Processor (space_commit.lua)
     ↓
-Common Dict 
+Deterministic Lua Phonetic Engine (devanagari_phonetic_engine.lua, Unicode 17.0)
     ↓
-WordNet Hindi (40k+)
+Rime Dictionary & Phonetic Candidates (hindi_ai.dict.yaml, 212k+ entries)
     ↓
-Inflections 
-    ↓
-Fuzzy Match
-    ↓
-Google API (optional)
+User Adaptive Learning History (hindi_ai.userdb)
     ↓
 Output (Devanagari)
 ```
@@ -252,18 +248,22 @@ Environment variable > Config file > Default (off)
 
 ```
 hindi-ime/
-├── src/                Nim source code
-│   ├── hindi_live_ime.nim
-│   ├── hindi_predictive_keyboard.nim
-│   ├── compile_rime_hindi.nim
-│   ├── build_rime_dict.nim
-│   └── google_transliterate_nim.nim
-├── data/               Common dict + mappings
-│   ├── categories/     Modular dictionaries (pronouns, verbs, prefix_words, etc.)
+├── rime/               Rime schema, dictionary, and Lua extensions
+│   ├── hindi_ai.schema.yaml
+│   ├── hindi_ai.dict.yaml
+│   ├── rime.lua
+│   └── lua/
+│       ├── devanagari_phonetic_engine.lua
+│       ├── space_commit.lua
+│       └── smart_undo.lua
+├── data/               Common dict + categorization sources
+│   ├── categories/     Modular dictionaries (verbs, name, etc.)
 │   └── common_dict.nim Unified dictionary loader
-├── rime/               Rime schema files
-├── scripts/            Install/build scripts
-└── docs/               Additional docs
+├── tests/              Automated test suites (Lua unit tests)
+│   ├── test_lua_phonetic_engine.lua
+│   └── test_space_commit.lua
+├── scripts/            Install, update, and build scripts
+└── docs/               Media & demo assets
 ```
 
 ## Kharagpur Winter of Code (KWoC 2024-25)
