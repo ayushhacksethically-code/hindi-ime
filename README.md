@@ -13,7 +13,7 @@ Linux में वो चीज़ नहीं मिल रही थी ज�
 - ✅ **Natural Hinglish input** — not formal transliteration
 - ✅ **Offline-first** — works without internet
 - ✅ **No background daemon** — table-driven Lua engine runs inline inside Rime's event loop (<2 µs per word). Dictionary lookup is near-instant.
-- ✅ **Hybrid intelligence** — rules → dict → fuzzy → API
+- ✅ **Hybrid intelligence** — Pure Lua engine (Unicode 17.0) + Curated Dictionary + User Adaptive Learning
 - ✅ **212,683 entries** (96,399 unique words, 193,383 Roman phonetic keys)
 - ✅ **2,700+ curated Hinglish words**
 - ✅ **Hindi WordNet** (40k+ entries)
@@ -107,7 +107,6 @@ cd hindi-ime
 
 ```bash
 nim c -d:release src/compile_rime_hindi.nim
-nim c -d:release src/build_rime_dict.nim
 ./src/compile_rime_hindi
 fcitx5 -r -d
 ```
@@ -258,6 +257,8 @@ hindi-ime/
 ├── data/               Common dict + categorization sources
 │   ├── categories/     Modular dictionaries (verbs, name, etc.)
 │   └── common_dict.nim Unified dictionary loader
+├── src/                Nim dictionary compiler & build sources
+│   └── compile_rime_hindi.nim
 ├── tests/              Automated test suites (Lua unit tests)
 │   ├── test_lua_phonetic_engine.lua
 │   └── test_space_commit.lua

@@ -1,133 +1,120 @@
-# Bhai, contribute kar — Hindi IME better banate hain!
+# Contributing to Hindi IME
 
-## How to test your changes safely
+Bhai, contribute kar — Hindi IME ko aur better aur robust banate hain!
 
-You do NOT need to install the IME system-wide to test. Use the sandbox
-mode:
+---
 
-1. **Transliteration logic only (no system changes):**
-   ```bash
-   nim c -r src/hindi_live_ime.nim --test "bhai"
-   ```
-   This runs the rule engine in isolation and prints candidate outputs.
+## How to Test Your Changes Safely
 
-2. **Rime schema test (no fcitx5 install):**
-   ```bash
-   rime_dict_manager -s rime/ --test
-   ```
+You do NOT need to install the IME system-wide to test your changes:
 
-3. **Full IME test (reversible):**
-   ```bash
-   bash install.sh --dry-run   # shows what will be touched
-   bash install.sh             # installs; uninstall.sh reverts
-   ```
-   Always keep `uninstall.sh` handy. If anything breaks, run:
-   ```bash
-   bash uninstall.sh && rm -rf ~/.config/fcitx5/rime/
-   ```
+### 1. Test Phonetic Engine & Transliteration (Pure Lua)
+Run the automated Lua test suite in isolation:
+```bash
+lua tests/test_lua_phonetic_engine.lua
+lua tests/test_space_commit.lua
+```
+All 64+ automated test cases (covering Unicode 17.0 core Devanagari rules, conjuncts, matras, and space commit) must pass at 100%.
 
-4. **Benchmark before submitting a PR:**
-   Run both benchmarks before submitting a PR:
-   ```bash
-   nim c -r src/hindi_live_ime.nim --benchmark accuracy_test_general.txt
-   nim c -r src/hindi_live_ime.nim --benchmark accuracy_test_specialized.txt
-   ```
-   General benchmark must stay at 100/100. Specialized benchmark coverage
-   should not regress. Paste the output in your PR description.
+### 2. Test Dictionary Compiler
+If you modify vocabulary in `data/categories/*.nim`:
+```bash
+nim c -d:release src/compile_rime_hindi.nim
+./src/compile_rime_hindi
+```
+This will compile and regenerate `rime/hindi_ai.dict.yaml` with updated frequencies, deduplication, and Roman phonetic keys.
 
-## Kya kar sakta hai?
+### 3. Full IME Local Test (Completely Reversible)
+```bash
+./install.sh --dry-run   # Shows target files without making changes
+./install.sh             # Deploys schema, dictionary, and Lua extensions
+```
+If you ever want to revert or test clean removal:
+```bash
+./uninstall.sh
+```
 
-### 1. Galti bata
+---
 
-Sabse aasan kaam. Jo galat aaye, GitHub issue kholo.
+## Ways to Contribute
 
-Format:
+### 1. Report Errors / Misspellings (Sabse Aasan Kaam)
+Agar koi common Hinglish word galat Hindi me convert ho raha hai, toh GitHub par issue open karein:
+
 ```text
 Input: jaan
 Output: जाआँच
 Expected: जान
-Type: Informal
+Type: Daily Chat / Informal
 ```
 
-### 2. Word add kar
-
-Tere area ke words add kar. Jaise:
+### 2. Add Missing Words & Vocabulary
+Apne daily use ya area ke common words add karein:
 
 ```nim
 result["jaan"] = @["जान"]
 result["kasam"] = @["कसम"]
 ```
 
-`data/categories/` ke relevant file (jaise `misc.nim` ya `prefix_words.nim`) mein daal, phir:
-```bash
-nim c -d:release src/compile_rime_hindi.nim
-./src/compile_rime_hindi
-fcitx5 -r -d
-```
+1. Relevant file me add karein (`data/categories/whatsapp_chat.nim`, `data/categories/verbs.nim`, `data/categories/misc.nim`, etc.).
+2. **Project Rule on Personal Names:** Common categories me personal names (vyakti ke naam) strictly prohibited hain. Names sirf `data/categories/name.nim` me hi add kiye ja sakte hain.
+3. Dictionary compile karein:
+   ```bash
+   nim c -d:release src/compile_rime_hindi.nim
+   ./src/compile_rime_hindi
+   fcitx5 -r -d
+   ```
+4. Verify karein aur PR submit karein.
 
-Test kar, phir PR bhej.
+### 3. Improve Phonetic Rules & Engine
+Transliteration rules ko optimize karein ya naye edge cases handle karein (`rime/lua/devanagari_phonetic_engine.lua`).
 
-### 3. Code improve kar
-
-Rule engine better kar, naye features add kar.
-
-### 4. Document kar
-
-README better kar, examples add kar.
-
-## Kaise PR bheje?
-
-1. Fork kar
-2. Branch bana: `git checkout -b feature/mere-changes`
-3. Changes kar
-4. Commit: `git commit -m "dict: add 50 naye words"`
-5. Push: `git push origin feature/mere-changes`
-6. PR kholo
-
-## Rules
-
-- Friendly raho. Sab naye hain.
-- Test karo — PR se pehle.
-- Chhote changes karo — ek PR, ek kaam.
-- Explain karo — kya kiya, kyun kiya.
-
-## Kya nahi karna
-
-- Force mat karo — kisi ko kuch thopna nahi.
-- Galti mat dhundho — help karo.
-- Language mat judge karo — formal, informal, sab theek.
+### 4. Enhance Documentation & Test Cases
+Naye unit test cases add karein (`tests/test_lua_phonetic_engine.lua`) ya documentation me examples improve karein.
 
 ---
 
-Bhai, chalo milkar Hindi typing better banate hain! 🇮🇳
+## Pull Request Guidelines
+
+1. Fork the repository.
+2. Create your feature branch:
+   ```bash
+   git checkout -b feature/nayi-vocabulary
+   ```
+3. Make your changes and test locally:
+   ```bash
+   lua tests/test_lua_phonetic_engine.lua
+   ```
+4. Commit your changes:
+   ```bash
+   git commit -m "dict: add 50 daily conversational words"
+   ```
+5. Push to your fork:
+   ```bash
+   git push origin feature/nayi-vocabulary
+   ```
+6. Open a Pull Request on GitHub with a clear description of what was added or fixed.
+
+---
+
+## Contribution Rules
+
+- **Friendly raho:** Sabhi contributors aur learners ka welcome hai.
+- **Test before PR:** Unit tests aur dictionary compiler run karke verify karein.
+- **Focused PRs:** Ek PR me ek focused kaam karein taaki review karna aasan ho.
+- **Zero Personal Names:** General vocabulary categories me personal names strictly forbidden hain.
 
 ---
 
 ## Content Policy
 
-This IME includes common Hindi/Hinglish expletives as part of the 
-language. These are included for legitimate use cases:
+This IME includes common colloquial Hindi/Hinglish expletives and slang as part of natural everyday language for creative writing, realistic dialogue, and informal chat. We treat these as legitimate vocabulary.
 
-- Songwriting, poetry, rap
-- Creative writing
-- Realistic dialogue in scripts
-
-We treat these as vocabulary, not as offensive content. They have 
-the same status as any other word in the dictionary.
-
-**However, we do NOT include:**
-
+**However, we strictly DO NOT include:**
 - Casteist slurs
-- Communal/religious slurs
-- Hate speech targeting any group
-
-If you're unsure whether a word qualifies, open an issue before 
-submitting a PR.
-
-If you find that a word you need is missing, please open an issue 
-with:
-- The Hinglish spelling(s) you type
-- The Devanagari form you expect
-- The context in which you use it
+- Communal or religious slurs
+- Hate speech or targeted harassment against any group
 
 ---
+
+Bhai, chalo milkar Hindi typing ko Linux par blazing fast banate hain! 🇮🇳
