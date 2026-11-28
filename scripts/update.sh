@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-echo "🔄 Updating Hindi IME..."
-git pull origin main
-./scripts/install.sh
-echo "✅ Update complete!"
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+"$DIR/update.sh"
