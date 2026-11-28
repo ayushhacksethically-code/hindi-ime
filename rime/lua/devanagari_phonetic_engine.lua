@@ -211,7 +211,7 @@ local function translator(input, seg)
     if dev == "" or unmapped then return end
     log_debug("Input: '" .. input .. "' -> Output: '" .. dev .. "'")
     if Candidate then
-        local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "Devanagari")
+        local cand = Candidate("phonetic_rule", seg.start, seg._end, dev, "DG")
         cand.quality = 100
         yield(cand)
     end
