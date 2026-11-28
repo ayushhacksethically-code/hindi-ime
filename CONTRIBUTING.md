@@ -60,7 +60,8 @@ result["kasam"] = @["कसम"]
 
 `data/categories/` ke relevant file (jaise `misc.nim` ya `prefix_words.nim`) mein daal, phir:
 ```bash
-./scripts/build_dict.sh
+nim c -d:release src/compile_rime_hindi.nim
+./src/compile_rime_hindi
 fcitx5 -r -d
 ```
 

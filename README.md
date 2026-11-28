@@ -136,10 +136,9 @@ The repository includes a pre-generated Rime dictionary (`rime/hindi_ai.dict.yam
 For **regenerating** from source, place `wordnet_hindi_dict.bin` (6 MB) in `~/.local/share/hindi-ime/` and run:
 
 ```bash
-./scripts/build_dict.sh
+nim c -d:release src/compile_rime_hindi.nim
+./src/compile_rime_hindi
 ```
-
-Run `./scripts/fetch_wordnet.sh` for setup instructions.
 
 ## Installation Notes
 
@@ -262,7 +261,6 @@ hindi-ime/
 ├── tests/              Automated test suites (Lua unit tests)
 │   ├── test_lua_phonetic_engine.lua
 │   └── test_space_commit.lua
-├── scripts/            Install, update, and build scripts
 └── docs/               Media & demo assets
 ```
 
