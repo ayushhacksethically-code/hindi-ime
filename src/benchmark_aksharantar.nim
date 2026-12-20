@@ -1,4 +1,4 @@
-import std/[tables, strutils, json, streams, os, math, unicode]
+import std/[tables, strutils, json, os]
 import hindi_live_ime
 
 type
@@ -9,9 +9,10 @@ type
     top5: int
 
 proc main() =
-  let jsonPath = getHomeDir() / "Pictures/hin/hin_test.json"
-  if not fileExists(jsonPath):
-    echo "Error: Test dataset not found at ", jsonPath
+  let datasetPath = getEnv("AKSHARANTAR_TEST_JSON", "tests/hin_test_benchmark.txt")
+  if not fileExists(datasetPath):
+    echo "Error: Test dataset not found at ", datasetPath
+    echo "Set AKSHARANTAR_TEST_JSON=/path/to/hin_test.json or run from the repo root with tests/hin_test_benchmark.txt"
     quit(1)
 
   let params = commandLineParams()
@@ -20,9 +21,9 @@ proc main() =
     customDict = params[0]
 
   echo "=========================================================="
-  echo "      AI4BHARAT AKSHARANTAR BENCHMARK SUITE FOR HINDI IME  "
+  echo "           HINDI IME ACCURACY BENCHMARK SUITE            "
   echo "=========================================================="
-  echo "Dataset: ", jsonPath
+  echo "Dataset: ", datasetPath
   echo "Loading dictionaries into memory..."
 
   initHindiEngine()
@@ -31,22 +32,33 @@ proc main() =
     echo "Overriding Rime dictionary with: ", customDict
     loadRimeDict(customDict)
 
-  echo "Dictionary loaded. Running benchmark on 10,112 test pairs..."
+  echo "Dictionary loaded. Running benchmark..."
   echo "----------------------------------------------------------"
 
   var overallStats = SourceStats()
   var sourceMap = initTable[string, SourceStats]()
 
   var lineNum = 0
-  for line in lines(jsonPath):
+  for line in lines(datasetPath):
     inc lineNum
     let trimmed = line.strip()
-    if trimmed.len == 0: continue
-    
-    let node = parseJson(trimmed)
-    let eng = node["english word"].getStr().strip().toLowerAscii()
-    let expected = node["native word"].getStr().strip()
-    let src = node.getOrDefault("source").getStr("Unknown")
+    if trimmed.len == 0 or trimmed.startsWith("#"): continue
+
+    var eng = ""
+    var expected = ""
+    var src = "Aksharantar"
+
+    if trimmed.startsWith("{"):
+      let node = parseJson(trimmed)
+      eng = node["english word"].getStr().strip().toLowerAscii()
+      expected = node["native word"].getStr().strip()
+      src = node.getOrDefault("source").getStr("Unknown")
+    elif '|' in trimmed:
+      let parts = trimmed.split('|', maxsplit = 1)
+      eng = parts[0].strip().toLowerAscii()
+      expected = parts[1].strip()
+    else:
+      continue
 
     if eng.len == 0 or expected.len == 0: continue
 
@@ -79,7 +91,11 @@ proc main() =
     sourceMap[src] = srcStat
 
     if lineNum mod 2000 == 0:
-      echo "Processed ", lineNum, " / 10112 words..."
+      echo "Processed ", lineNum, " words..."
+
+  if overallStats.total == 0:
+    echo "Error: No valid test pairs found in ", datasetPath
+    quit(1)
 
   echo "----------------------------------------------------------"
   echo "                      RESULTS SUMMARY                     "
