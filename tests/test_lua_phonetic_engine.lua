@@ -47,7 +47,9 @@ local cases = {
   {"T39", "psya", "प्स्य", "Unicode 17.0 canonical multi-consonant cluster"},
   {"T40", "strya", "स्त्र्य", "Unicode 17.0 complex 3-consonant cluster"},
   {"T41", "raa.s.tr", "राष्ट्र", "Chhatra-paden retroflex compound"},
-  {"T42", ".rr", "ऱ", "Devanagari letter RRA U+0931"}
+  {"T42", ".rr", "ऱ", "Devanagari letter RRA U+0931"},
+  {"T43", ";ng", "ङ", "Velar nasal ;ng produces ङ (not ZWNJ + ग)"},
+  {"T44", ";ny", "ञ", "Palatal nasal ;ny produces ञ (not ZWNJ + य)"}
 }
 
 print("==========================================================")

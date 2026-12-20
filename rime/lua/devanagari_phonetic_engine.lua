@@ -100,7 +100,7 @@ local function transliterate(input)
         elseif starts(";om") then push("ॐ"); i = i + 3; context = 0
         elseif starts(";m") then push("ँ"); i = i + 2; context = 0
         elseif starts(";j") then push(ZWJ); i = i + 2; context = 0
-        elseif starts(";n") then push(ZWNJ); i = i + 2; context = 0
+        elseif starts(";n") and not starts(";ng") and not starts(";ny") then push(ZWNJ); i = i + 2; context = 0
         elseif starts(";h") then push("ः"); i = i + 2; context = 0
         elseif c == ";" and i < n and input:sub(i + 1, i + 1):match("[kp]") then
             push("ः"); i = i + 1; context = 0
