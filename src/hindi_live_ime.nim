@@ -181,9 +181,9 @@ proc generateAsciiVariants*(input: string, maxVariants: int = 25): seq[string] =
 # Combined Phonetic Mappings: ISO 15919 + User Custom Keybindings + ITRANS / IAST / Harvard-Kyoto
 const
   customNuktaConsonants = [
-    ("NnN", "ऩ्"), ("LlL", "ऴ्"), ("DdD", "ड़्"), ("RrR", "ढ़्"), ("gG", "ग़्"), ("qh", "ख़्"),
-    ("qa", "क़"), ("q", "क़्"), ("za", "ज़"), ("z", "ज़्"), ("fa", "फ़"), ("f", "फ़्"),
-    ("Y", "य़्"), ("R", "ऱ्"), ("L", "ळ्"),
+    ("NnN", "ऩ्"), ("LlL", "ऴ्"), ("DdD", "ड़्"), ("RrR", "ढ़्"), ("gG", "ग़्"), ("qh", "ख़्"),
+    ("qa", "क़"), ("q", "क़्"), ("za", "ज़"), ("z", "ज़्"), ("fa", "फ़"), ("f", "फ़्"),
+    ("Y", "य़्"), ("R", "ऱ्"), ("L", "ळ्"),
     ("_kh", "ख़"), (".g", "ग़"), (".dha", "ढ़"), (".da", "ड़"), ("_n", "ऩ"), ("_r", "ऱ"), ("_l", "ऴ"), (".l", "ळ"), (";y", "य़"), ("^z", "झ़")
   ]
 
@@ -244,6 +244,17 @@ proc editDistance*(s1, s2: string): int =
 
   return dp[m][n]
 
+proc normalizeNukta*(s: string): string =
+  ## Decompose precomposed Devanagari nukta codepoints (U+0958..U+095F) to NFC form (base + U+093C).
+  result = s
+  const pairs = [
+    ("क़", "क़"), ("ख़", "ख़"), ("ग़", "ग़"), ("ज़", "ज़"),
+    ("ड़", "ड़"), ("ढ़", "ढ़"), ("फ़", "फ़"), ("य़", "य़")
+  ]
+  for (src, dst) in pairs:
+    if src in result:
+      result = result.replace(src, dst)
+
 proc loadWordNetBinaryDict*(binPath: string): Table[string, seq[string]] =
   result = initTable[string, seq[string]]()
   if not fileExists(binPath): return
@@ -265,7 +276,9 @@ proc loadWordNetBinaryDict*(binPath: string): Table[string, seq[string]] =
     var cands: seq[string] = @[]
     for _ in 0 ..< candCount:
       let candLen = fs.readUint16().int
-      cands.add(fs.readStr(candLen))
+      let cand = normalizeNukta(fs.readStr(candLen))
+      if not cands.contains(cand):
+        cands.add(cand)
     result[key] = cands
 
   fs.close()
@@ -448,7 +461,7 @@ proc loadRimeDict*(path: string) =
     if line.len == 0 or line[0] == '#' or line[0] == '-': continue
     let parts = line.split('\t')
     if parts.len >= 2:
-      let hw = parts[0].strip()
+      let hw = normalizeNukta(parts[0].strip())
       let pk = parts[1].strip().toLowerAscii()
       if pk.len > 0 and hw.len > 0:
         if not gRimeDict.hasKey(pk):
@@ -521,6 +534,10 @@ proc initHindiEngine*() =
   var binPath = getDataDir() / "wordnet_hindi_dict.bin"
   if not fileExists(binPath):
     binPath = getAppDir() / "wordnet_hindi_dict.bin"
+  if not fileExists(binPath):
+    binPath = getAppDir().parentDir / "src" / "wordnet_hindi_dict.bin"
+  if not fileExists(binPath):
+    stderr.writeLine("Warning: wordnet_hindi_dict.bin not found; WordNet dictionary disabled.")
   gBinDict = loadWordNetBinaryDict(binPath)
   gCommonDict = getCommonDict()
 

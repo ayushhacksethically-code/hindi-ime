@@ -308,6 +308,17 @@ proc getRimeDir*(): string =
   createDir(dir)
   return dir
 
+proc normalizeNukta(s: string): string =
+  ## Decompose precomposed Devanagari nukta codepoints (U+0958..U+095F) to NFC form (base + U+093C).
+  result = s
+  const pairs = [
+    ("क़", "क़"), ("ख़", "ख़"), ("ग़", "ग़"), ("ज़", "ज़"),
+    ("ड़", "ड़"), ("ढ़", "ढ़"), ("फ़", "फ़"), ("य़", "य़")
+  ]
+  for (src, dst) in pairs:
+    if src in result:
+      result = result.replace(src, dst)
+
 proc generateFullRimeHindiDict() =
   let projDir = currentSourcePath.parentDir
   var binPath = getDataDir() / "wordnet_hindi_dict.bin"
@@ -339,7 +350,7 @@ proc generateFullRimeHindiDict() =
   # 1. Google Transliterate Cached Words (Highest Priority)
   for pkey, cands in googleCache:
     for hw in cands:
-      let hword = hw.strip()
+      let hword = normalizeNukta(hw.strip())
       let hashKey = pkey & ":" & hword
       if not seen.hasKey(hashKey):
         f.writeLine(hword & "\t" & pkey)
@@ -350,7 +361,7 @@ proc generateFullRimeHindiDict() =
   # 2. Curated High-Frequency Common Dictionary
   for pkey, cands in commonDict:
     for hw in cands:
-      let hword = hw.strip()
+      let hword = normalizeNukta(hw.strip())
       let hashKey = pkey & ":" & hword
       if not seen.hasKey(hashKey):
         f.writeLine(hword & "\t" & pkey)
@@ -363,7 +374,7 @@ proc generateFullRimeHindiDict() =
     let variants = normalizeToHinglish(key)
     for pkey in variants:
       for hword in cands:
-        let hw = hword.strip()
+        let hw = normalizeNukta(hword.strip())
         let hashKey = pkey & ":" & hw
         if not seen.hasKey(hashKey):
           f.writeLine(hw & "\t" & pkey)
@@ -376,9 +387,10 @@ proc generateFullRimeHindiDict() =
   for (hw, pk) in baseEntries:
     let inflections = generateInflections(hw, pk, weight = 50)
     for inf in inflections:
-      let hashKey = inf.pkey & ":" & inf.hword
+      let normWord = normalizeNukta(inf.hword)
+      let hashKey = inf.pkey & ":" & normWord
       if not seen.hasKey(hashKey):
-        f.writeLine(inf.hword & "\t" & inf.pkey & "\t" & $inf.weight)
+        f.writeLine(normWord & "\t" & inf.pkey & "\t" & $inf.weight)
         seen[hashKey] = true
         inc count
         inc inflectedCount
