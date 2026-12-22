@@ -6,6 +6,7 @@ nimcache/
 src/compile_rime_hindi
 src/hindi_live_ime
 src/benchmark_aksharantar
+tests/run_benchmark
 legacy_prototypes/
 data/raw_wordnet/
 nim-screen-extender/
