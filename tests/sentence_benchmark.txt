@@ -1,0 +1,231 @@
+# Hindi IME Sentence Accuracy Benchmark Corpus (220 sentences)
+# Format: category | hinglish_input | expected_devanagari
+# Categories: conjuncts_matras, mixed_english, slang_contractions, daily_conversational
+
+# ── Complex Conjuncts & Matras (55) ───────────────────────────────────────────
+conjuncts_matras | tyohaar ke din sabhi khush hain | त्योहार के दिन सभी खुश हैं
+conjuncts_matras | mera drishtikon bilkul alag hai | मेरा दृष्टिकोण बिल्कुल अलग है
+conjuncts_matras | shaktiya hamesha sahi disha me lagani chahiye | शक्तियाँ हमेशा सही दिशा में लगानी चाहिए
+conjuncts_matras | svatantrata sabse bada adhikar hai | स्वतंत्रता सबसे बड़ा अधिकार है
+conjuncts_matras | subah prarthana karne se man shant hota hai | सुबह प्रार्थना करने से मन शांत होता है
+conjuncts_matras | gyan baantne se hamesha badhta hai | ज्ञान बाँटने से हमेशा बढ़ता है
+conjuncts_matras | pariksha ki taiyari achhi chal rahi hai | परीक्षा की तैयारी अच्छी चल रही है
+conjuncts_matras | galti ke liye kshama maangna zaroori hai | गलती के लिए क्षमा माँगना ज़रूरी है
+conjuncts_matras | is vishesh avsar par sabhi ko badhai | इस विशेष अवसर पर सभी को बधाई
+conjuncts_matras | chhatron ki sankhya is saal badh gayi hai | छात्रों की संख्या इस साल बढ़ गई है
+conjuncts_matras | bhavishya ki yojana abhi se banani hogi | भविष्य की योजना अभी से बनानी होगी
+conjuncts_matras | achhe sanyog se kaam poora ho gaya | अच्छे संयोग से काम पूरा हो गया
+conjuncts_matras | vidya aur vinamrata saath chalte hain | विद्या और विनम्रता साथ चलते हैं
+conjuncts_matras | krishi desh ki arthvyavastha ki reedh hai | कृषि देश की अर्थव्यवस्था की रीढ़ है
+conjuncts_matras | hamara uddeshya spasht aur saral hai | हमारा उद्देश्य स्पष्ट और सरल है
+conjuncts_matras | samay par kaam karna aavashyak hai | समय पर काम करना आवश्यक है
+conjuncts_matras | prakriti ki raksha karna hamara kartavya hai | प्रकृति की रक्षा करना हमारा कर्तव्य है
+conjuncts_matras | vyakti ko apne vichar spasht rakhne chahiye | व्यक्ति को अपने विचार स्पष्ट रखने चाहिए
+conjuncts_matras | svasthya sabse bada dhan hota hai | स्वास्थ्य सबसे बड़ा धन होता है
+conjuncts_matras | sanskriti aur parampara hamari pehchan hai | संस्कृति और परंपरा हमारी पहचान है
+conjuncts_matras | parishram se har mushkil aasan hoti hai | परिश्रम से हर मुश्किल आसान होती है
+conjuncts_matras | aatma vishwas safalta ki kunji hai | आत्म विश्वास सफलता की कुंजी है
+conjuncts_matras | niyam aur anushasan jeevan me zaroori hain | नियम और अनुशासन जीवन में ज़रूरी हैं
+conjuncts_matras | vigyan ne manushya ka jeevan badal diya | विज्ञान ने मनुष्य का जीवन बदल दिया
+conjuncts_matras | sangharsh ke bina kuch hasil nahi hota | संघर्ष के बिना कुछ हासिल नहीं होता
+conjuncts_matras | adhyapak ne prashna ka uttar samjhaya | अध्यापक ने प्रश्न का उत्तर समझाया
+conjuncts_matras | pustakalaya me shaanti rakhni chahiye | पुस्तकालय में शांति रखनी चाहिए
+conjuncts_matras | nyaya sabhi ke liye saman hona chahiye | न्याय सभी के लिए समान होना चाहिए
+conjuncts_matras | dhairya rakhne se parinam achha milta hai | धैर्य रखने से परिणाम अच्छा मिलता है
+conjuncts_matras | paryavaran ko swachh rakhna hamari zimmedari hai | पर्यावरण को स्वच्छ रखना हमारी ज़िम्मेदारी है
+conjuncts_matras | samriddhi ke liye sahyog bahut zaroori hai | समृद्धि के लिए सहयोग बहुत ज़रूरी है
+conjuncts_matras | sahitya samaj ka darpan hota hai | साहित्य समाज का दर्पण होता है
+conjuncts_matras | kshetra me vikas tezi se ho raha hai | क्षेत्र में विकास तेज़ी से हो रहा है
+conjuncts_matras | prayas karne par har samasya sulajh jati hai | प्रयास करने पर हर समस्या सुलझ जाती है
+conjuncts_matras | satya ki hamesha jeet hoti hai | सत्य की हमेशा जीत होती है
+conjuncts_matras | shiksha har bachche ka maulik adhikar hai | शिक्षा हर बच्चे का मौलिक अधिकार है
+conjuncts_matras | utsah aur lagan se lakshya milta hai | उत्साह और लगन से लक्ष्य मिलता है
+conjuncts_matras | kranti ke baad naya yug shuru hua | क्रांति के बाद नया युग शुरू हुआ
+conjuncts_matras | samvidhan sabhi nagarikon ko suraksha deta hai | संविधान सभी नागरिकों को सुरक्षा देता है
+conjuncts_matras | vriksharopan se hawa shuddh hoti hai | वृक्षारोपण से हवा शुद्ध होती है
+conjuncts_matras | atithi devo bhava hamari sabhyata hai | अतिथि देवो भव हमारी सभ्यता है
+conjuncts_matras | sangeet sunne se tanav kam hota hai | संगीत सुनने से तनाव कम होता है
+conjuncts_matras | yatra se naye anubhav prapt hote hain | यात्रा से नए अनुभव प्राप्त होते हैं
+conjuncts_matras | chinta chhodkar prayatna karna chahiye | चिंता छोड़कर प्रयत्न करना चाहिए
+conjuncts_matras | maitri bhav se sabhi miljul kar rehte hain | मैत्री भाव से सभी मिलजुल कर रहते हैं
+conjuncts_matras | ujjwal bhavishya ke liye mehnat zaroori hai | उज्ज्वल भविष्य के लिए मेहनत ज़रूरी है
+conjuncts_matras | pratidin vyayam karne se sharir balwaan rehta hai | प्रतिदिन व्यायाम करने से शरीर बलवान रहता है
+conjuncts_matras | swadeshi vastuon ka upyog badhna chahiye | स्वदेशी वस्तुओं का उपयोग बढ़ना चाहिए
+conjuncts_matras | aashirwad se har karya safal hota hai | आशीर्वाद से हर कार्य सफल होता है
+conjuncts_matras | prashasan ne naya aadesh jari kiya hai | प्रशासन ने नया आदेश जारी किया है
+conjuncts_matras | grahon ki gati ka adhyayan rochak hai | ग्रहों की गति का अध्ययन रोचक है
+conjuncts_matras | kavyapatha me sabhi ne bhaag liya | काव्यपाठ में सभी ने भाग लिया
+conjuncts_matras | nirnay lene se pehle sochna chahiye | निर्णय लेने से पहले सोचना चाहिए
+conjuncts_matras | shraddha aur bhakti se man prasanna rehta hai | श्रद्धा और भक्ति से मन प्रसन्न रहता है
+conjuncts_matras | samarpit bhavna se bada kaam hota hai | समर्पित भावना से बड़ा काम होता है
+
+# ── Mixed English Loanwords (55) ──────────────────────────────────────────────
+mixed_english | aaj meeting me presentation ready hai | आज मीटिंग में प्रेजेंटेशन रेडी है
+mixed_english | kal office me naya project shuru hoga | कल ऑफिस में नया प्रोजेक्ट शुरू होगा
+mixed_english | laptop charge par lagana bhool gaya | लैपटॉप चार्ज पर लगाना भूल गया
+mixed_english | server restart karne ke baad error fix hua | सर्वर रीस्टार्ट करने के बाद एरर फिक्स हुआ
+mixed_english | phone ki battery bahut jaldi khatam hoti hai | फोन की बैटरी बहुत जल्दी खत्म होती है
+mixed_english | internet speed aaj kaafi slow chal rahi hai | इंटरनेट स्पीड आज काफी स्लो चल रही है
+mixed_english | email check karke turant reply bhej dena | ईमेल चेक करके तुरंत रिप्लाई भेज देना
+mixed_english | team call paanch baje schedule ki gayi hai | टीम कॉल पांच बजे शेड्यूल की गई है
+mixed_english | code review ke baad branch merge hogi | कोड रिव्यू के बाद ब्रांच मर्ज होगी
+mixed_english | database backup har roz raat ko chalta hai | डेटाबेस बैकअप हर रोज़ रात को चलता है
+mixed_english | browser me naya tab khol kar dekho | ब्राउज़र में नया टैब खोल कर देखो
+mixed_english | password strong aur unique rakhna chahiye | पासवर्ड स्ट्रॉन्ग और यूनिक रखना चाहिए
+mixed_english | keyboard ka ek button kaam nahi kar raha | कीबोर्ड का एक बटन काम नहीं कर रहा
+mixed_english | screen brightness thoda kam kar do | स्क्रीन ब्राइटनेस थोड़ा कम कर दो
+mixed_english | update install karne ke liye system reboot karo | अपडेट इंस्टॉल करने के लिए सिस्टम रीबूट करो
+mixed_english | online class subah nau baje start hogi | ऑनलाइन क्लास सुबह नौ बजे स्टार्ट होगी
+mixed_english | assignment submit karne ki last date kal hai | असाइनमेंट सबमिट करने की लास्ट डेट कल है
+mixed_english | printer me paper khatam ho gaya hai | प्रिंटर में पेपर खत्म हो गया है
+mixed_english | file download hone me do minute lagenge | फाइल डाउनलोड होने में दो मिनट लगेंगे
+mixed_english | wifi password router ke peeche likha hai | वाईफाई पासवर्ड राउटर के पीछे लिखा है
+mixed_english | app crash hone par bug report bhejo | ऐप क्रैश होने पर बग रिपोर्ट भेजो
+mixed_english | video call par awaaz clear aa rahi hai | वीडियो कॉल पर आवाज़ क्लियर आ रही है
+mixed_english | folder me saari photos save kar li hain | फोल्डर में सारी फोटोज़ सेव कर ली हैं
+mixed_english | train ticket online book kar liya hai | ट्रेन टिकट ऑनलाइन बुक कर लिया है
+mixed_english | flight do ghante delay ho gayi hai | फ्लाइट दो घंटे डिले हो गई है
+mixed_english | hotel room pehle se confirm ho chuka hai | होटल रूम पहले से कन्फर्म हो चुका है
+mixed_english | coffee machine aaj subah se kharab hai | कॉफी मशीन आज सुबह से खराब है
+mixed_english | metro station yahan se paanch minute door hai | मेट्रो स्टेशन यहाँ से पांच मिनट दूर है
+mixed_english | traffic signal par gaadi rokna zaroori hai | ट्रैफिक सिग्नल पर गाड़ी रोकना ज़रूरी है
+mixed_english | helmet pehan kar bike chalana surakshit hai | हेलमेट पहन कर बाइक चलाना सुरक्षित है
+mixed_english | hospital me doctor se appointment liya hai | हॉस्पिटल में डॉक्टर से अपॉइंटमेंट लिया है
+mixed_english | medicine time par lene se jaldi aaram milega | मेडिसिन टाइम पर लेने से जल्दी आराम मिलेगा
+mixed_english | gym me subah ek ghanta workout karta hoon | जिम में सुबह एक घंटा वर्कआउट करता हूँ
+mixed_english | cricket match aaj shaam ko shuru hoga | क्रिकेट मैच आज शाम को शुरू होगा
+mixed_english | camera ki quality is phone me zabardast hai | कैमरा की क्वालिटी इस फोन में ज़बरदस्त है
+mixed_english | speaker ka volume thoda dheema rakho | स्पीकर का वॉल्यूम थोड़ा धीमा रखो
+mixed_english | calendar me kal ka reminder set kar do | कैलेंडर में कल का रिमाइंडर सेट कर दो
+mixed_english | notification band karne se dhyan lagta hai | नोटिफिकेशन बंद करने से ध्यान लगता है
+mixed_english | cloud storage me data surakshit rehta hai | क्लाउड स्टोरेज में डेटा सुरक्षित रहता है
+mixed_english | test suite run karne par sab pass hua | टेस्ट सूट रन करने पर सब पास हुआ
+mixed_english | terminal khol kar naya script run karo | टर्मिनल खोल कर नया स्क्रिप्ट रन करो
+mixed_english | pull request par review comments aa gaye hain | पुल रिक्वेस्ट पर रिव्यू कमेंट्स आ गए हैं
+mixed_english | build fail hone ka reason logs me dikha | बिल्ड फेल होने का रीज़न लॉग्स में दिखा
+mixed_english | dark mode aankhon ke liye aaramdayak hota hai | डार्क मोड आँखों के लिए आरामदायक होता है
+mixed_english | shortcut keys yaad rakhne se speed badhti hai | शॉर्टकट कीज़ याद रखने से स्पीड बढ़ती है
+mixed_english | menu me aaj ka special dish kya hai | मेन्यू में आज का स्पेशल डिश क्या है
+mixed_english | bill payment card se kar sakte hain | बिल पेमेंट कार्ड से कर सकते हैं
+mixed_english | receipt email par turant aa jayegi | रिसीट ईमेल पर तुरंत आ जाएगी
+mixed_english | library card banwane ke liye form bharo | लाइब्रेरी कार्ड बनवाने के लिए फॉर्म भरो
+mixed_english | passport renewal ke liye slot mil gaya | पासपोर्ट रिन्यूअल के लिए स्लॉट मिल गया
+mixed_english | parking lot me jagah milna mushkil hai | पार्किंग लॉट में जगह मिलना मुश्किल है
+mixed_english | charger aur cable bag me rakh lena | चार्जर और केबल बैग में रख लेना
+mixed_english | monitor par font size thoda bada karo | मॉनिटर पर फॉन्ट साइज थोड़ा बड़ा करो
+mixed_english | deadline se pehle demo complete karna hai | डेडलाइन से पहले डेमो कम्प्लीट करना है
+mixed_english | version control se kaam track hota hai | वर्ज़न कंट्रोल से काम ट्रैक होता है
+
+# ── Contractions & Slang (55) ─────────────────────────────────────────────────
+slang_contractions | kya scene chal raha hai | क्या सीन चल रहा है
+slang_contractions | yaar bahut bhookh lagi hai | यार बहुत भूख लगी है
+slang_contractions | chill maar sab theek ho jayega | चिल मार सब ठीक हो जाएगा
+slang_contractions | bhai time pe aa jana | भाई टाइम पे आ जाना
+slang_contractions | ekdum mast idea hai | एकदम मस्त आइडिया है
+slang_contractions | aaj mood bilkul off hai | आज मूड बिल्कुल ऑफ है
+slang_contractions | chal chai peene chalte hain | चल चाय पीने चलते हैं
+slang_contractions | bahut badiya kaam kiya tune | बहुत बढ़िया काम किया तूने
+slang_contractions | koi tension wali baat nahi hai | कोई टेंशन वाली बात नहीं है
+slang_contractions | abhi thoda busy hoon baad me baat karte hain | अभी थोड़ा बिज़ी हूँ बाद में बात करते हैं
+slang_contractions | sahi pakde hain bilkul yahi baat thi | सही पकड़े हैं बिल्कुल यही बात थी
+slang_contractions | kya haal chaal hain aajkal | क्या हाल चाल हैं आजकल
+slang_contractions | sab badhiya chal raha hai idhar | सब बढ़िया चल रहा है इधर
+slang_contractions | pakka kal milte hain sham ko | पक्का कल मिलते हैं शाम को
+slang_contractions | bilkul bindass hokar kaam karo | बिल्कुल बिंदास होकर काम करो
+slang_contractions | itni jaldi kahan bhag rahe ho | इतनी जल्दी कहाँ भाग रहे हो
+slang_contractions | thoda break le lo yaar | थोड़ा ब्रेक ले लो यार
+slang_contractions | dimaag ka dahi mat karo | दिमाग का दही मत करो
+slang_contractions | faltu me pareshaan mat ho | फालतू में परेशान मत हो
+slang_contractions | aaj toh party banti hai | आज तोह पार्टी बनती है
+slang_contractions | kamal kar diya aaj toh | कमाल कर दिया आज तोह
+slang_contractions | bhai tu toh genius nikla | भाई तू तोह जीनियस निकला
+slang_contractions | ye kya naya drama shuru hua hai | ये क्या नया ड्रामा शुरू हुआ है
+slang_contractions | chhod na jane de purani baat | छोड़ ना जाने दे पुरानी बात
+slang_contractions | ek number kaam hua hai | एक नंबर काम हुआ है
+slang_contractions | jaldi bata kya plan hai weekend ka | जल्दी बता क्या प्लान है वीकेंड का
+slang_contractions | aaj bahar ghoomne ka mann hai | आज बाहर घूमने का मन है
+slang_contractions | baarish me pakode khane ka maza alag hai | बारिश में पकौड़े खाने का मज़ा अलग है
+slang_contractions | neend aa rahi hai sone ja raha hoon | नींद आ रही है सोने जा रहा हूँ
+slang_contractions | subah jaldi uthna mushkil lagta hai | सुबह जल्दी उठना मुश्किल लगता है
+slang_contractions | dost log sab wait kar rahe hain | दोस्त लोग सब वेट कर रहे हैं
+slang_contractions | late mat hona warna miss ho jayega | लेट मत होना वरना मिस हो जाएगा
+slang_contractions | seedha point par aao na | सीधा पॉइंट पर आओ ना
+slang_contractions | samajh nahi aaya dubara bolna | समझ नहीं आया दुबारा बोलना
+slang_contractions | haan bhai bilkul sahi kaha | हाँ भाई बिल्कुल सही कहा
+slang_contractions | sach me aisa hua kya | सच में ऐसा हुआ क्या
+slang_contractions | mazak mat kar serious baat hai | मज़ाक मत कर सीरियस बात है
+slang_contractions | bharosa rakh ho jayega kaam | भरोसा रख हो जाएगा काम
+slang_contractions | mujhe bhi batao kya chal raha hai | मुझे भी बताओ क्या चल रहा है
+slang_contractions | abhi tak kuch pata nahi chala | अभी तक कुछ पता नहीं चला
+slang_contractions | koi baat nahi next time try karenge | कोई बात नहीं नेक्स्ट टाइम ट्राई करेंगे
+slang_contractions | shukriya dost bahut help ho gayi | शुक्रिया दोस्त बहुत हेल्प हो गई
+slang_contractions | tension mat le sab sort ho jayega | टेंशन मत ले सब सॉर्ट हो जाएगा
+slang_contractions | aaj ka din bahut lamba tha | आज का दिन बहुत लंबा था
+slang_contractions | thak gaya hoon ab aaram chahiye | थक गया हूँ अब आराम चाहिए
+slang_contractions | wah bhai maza aa gaya dekh kar | वाह भाई मज़ा आ गया देख कर
+slang_contractions | chalo phir milte hain kal | चलो फिर मिलते हैं कल
+slang_contractions | itna late kyun aaya aaj | इतना लेट क्यों आया आज
+slang_contractions | rasta bahut jam tha isliye der hui | रास्ता बहुत जाम था इसलिए देर हुई
+slang_contractions | garmi bahut tez pad rahi hai aaj | गर्मी बहुत तेज़ पड़ रही है आज
+slang_contractions | thand me garam chai pina achha lagta hai | ठंड में गरम चाय पीना अच्छा लगता है
+slang_contractions | ghar pahunch kar message kar dena | घर पहुँच कर मैसेज कर देना
+slang_contractions | dhyan se jana sadak par bheed hai | ध्यान से जाना सड़क पर भीड़ है
+slang_contractions | all good bhai koi dikkat nahi | ऑल गुड भाई कोई दिक्कत नहीं
+slang_contractions | kaafi sahi lag raha hai ye design | काफी सही लग रहा है ये डिज़ाइन
+
+# ── Daily Conversational Sentences (55) ───────────────────────────────────────
+daily_conversational | namaste aap kaise hain | नमस्ते आप कैसे हैं
+daily_conversational | main bilkul theek hoon dhanyawad | मैं बिल्कुल ठीक हूँ धन्यवाद
+daily_conversational | aaj mausam bahut suhana hai | आज मौसम बहुत सुहाना है
+daily_conversational | kya aap mujhe madad kar sakte hain | क्या आप मुझे मदद कर सकते हैं
+daily_conversational | mujhe hindi bolna achha lagta hai | मुझे हिंदी बोलना अच्छा लगता है
+daily_conversational | aaj khane me kya bana hai | आज खाने में क्या बना है
+daily_conversational | subah jaldi uthna sehat ke liye achha hai | सुबह जल्दी उठना सेहत के लिए अच्छा है
+daily_conversational | bazaar se taaza sabziyan le aao | बाज़ार से ताज़ा सब्ज़ियाँ ले आओ
+daily_conversational | pani peena mat bhoolna | पानी पीना मत भूलना
+daily_conversational | bachche bagiche me khel rahe hain | बच्चे बगीचे में खेल रहे हैं
+daily_conversational | ghar ke paas ek sundar mandir hai | घर के पास एक सुंदर मंदिर है
+daily_conversational | kal shaam ko hum sab milenge | कल शाम को हम सब मिलेंगे
+daily_conversational | kitne baje tak kaam khatam hoga | कितने बजे तक काम खत्म होगा
+daily_conversational | mujhe ek gilaas thanda pani chahiye | मुझे एक गिलास ठंडा पानी चाहिए
+daily_conversational | aapka parivar kaisa hai | आपका परिवार कैसा है
+daily_conversational | sab log ghar par kushal mangal hain | सब लोग घर पर कुशल मंगल हैं
+daily_conversational | kitab padhne se nayi baatein seekhne milti hain | किताब पढ़ने से नई बातें सीखने मिलती हैं
+daily_conversational | shaam ko chhat par hawa achhi chalti hai | शाम को छत पर हवा अच्छी चलती है
+daily_conversational | aaj raat ko chaand bahut chamak raha hai | आज रात को चाँद बहुत चमक रहा है
+daily_conversational | suraj poorab disha se ugta hai | सूरज पूरब दिशा से उगता है
+daily_conversational | nadi ka pani bahut saaf aur sheetal hai | नदी का पानी बहुत साफ़ और शीतल है
+daily_conversational | pahadon ki yatra hamesha yaadgar hoti hai | पहाड़ों की यात्रा हमेशा यादगार होती है
+daily_conversational | ped lagane se dharti hari bhari rehti hai | पेड़ लगाने से धरती हरी भरी रहती है
+daily_conversational | hamesha sach bolna chahiye | हमेशा सच बोलना चाहिए
+daily_conversational | badon ka aadar karna hamara sanskar hai | बड़ों का आदर करना हमारा संस्कार है
+daily_conversational | samay kisi ke liye nahi rukta | समय किसी के लिए नहीं रुकता
+daily_conversational | mehnat ka phal hamesha meetha hota hai | मेहनत का फल हमेशा मीठा होता है
+daily_conversational | kal subah gaon ke liye nikalna hai | कल सुबह गाँव के लिए निकलना है
+daily_conversational | railgadi platform par aa chuki hai | रेलगाड़ी प्लेटफॉर्म पर आ चुकी है
+daily_conversational | yatra ke liye saman baandh liya hai | यात्रा के लिए सामान बाँध लिया है
+daily_conversational | dukan subah das baje khulti hai | दुकान सुबह दस बजे खुलती है
+daily_conversational | is kitab ki keemat kitni hai | इस किताब की कीमत कितनी है
+daily_conversational | thoda meetha kam dalna chai me | थोड़ा मीठा कम डालना चाय में
+daily_conversational | garam khana paros do | गरम खाना परोस दो
+daily_conversational | kamre ki khidki khol do | कमरे की खिड़की खोल दो
+daily_conversational | baahar halki baarish ho rahi hai | बाहर हल्की बारिश हो रही है
+daily_conversational | chhata saath le kar jana | छाता साथ ले कर जाना
+daily_conversational | sardi me garam kapde pehanne chahiye | सर्दी में गरम कपड़े पहनने चाहिए
+daily_conversational | aaj ka samachar patra padha kya | आज का समाचार पत्र पढ़ा क्या
+daily_conversational | khel ke maidan me bheed lagi hai | खेल के मैदान में भीड़ लगी है
+daily_conversational | har din kuch naya seekhna chahiye | हर दिन कुछ नया सीखना चाहिए
+daily_conversational | safai rakhna sabhi ka kaam hai | सफाई रखना सभी का काम है
+daily_conversational | phoolon ki khushboo poore ghar me faili hai | फूलों की खुशबू पूरे घर में फैली है
+daily_conversational | chidiya subah subah chehchahati hain | चिड़िया सुबह सुबह चहचहाती हैं
+daily_conversational | raaste me ek purana ped hai | रास्ते में एक पुराना पेड़ है
+daily_conversational | padosi hamesha mushkil me kaam aate hain | पड़ोसी हमेशा मुश्किल में काम आते हैं
+daily_conversational | aaj shaam ko bazaar jana padega | आज शाम को बाज़ार जाना पड़ेगा
+daily_conversational | doodh aur fal ghar le aana | दूध और फल घर ले आना
+daily_conversational | bhojan karne ke baad tahalna achha rehta hai | भोजन करने के बाद टहलना अच्छा रहता है
+daily_conversational | akele mat jao kisi ko saath le lo | अकेले मत जाओ किसी को साथ ले लो
+daily_conversational | raat bahut ho gayi hai ab so jao | रात बहुत हो गई है अब सो जाओ
+daily_conversational | kal ka din shubh aur mangalmay ho | कल का दिन शुभ और मंगलमय हो
+daily_conversational | madhur vani sabko pasand aati hai | मधुर वाणी सबको पसंद आती है
+daily_conversational | musibat me himmat nahi haarni chahiye | मुसीबत में हिम्मत नहीं हारनी चाहिए
+daily_conversational | sabhi ke saath prem se rehna chahiye | सभी के साथ प्रेम से रहना चाहिए
